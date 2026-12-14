@@ -123,7 +123,7 @@
         would make the row higher than the header and push it down.
       -->
       <nav
-        aria-label="Accueil"
+        aria-label="Início"
         :class="NAV"
       >
         <div class="relative">
@@ -148,16 +148,14 @@
                     data-slot="linkLabel"
                     class="truncate overflow-visible"
                   >
-                    <img
-                      src="../assets/images/bailly-app-light.svg"
-                      alt="Bailly.app"
-                      class="h-7 w-auto max-w-none dark:hidden"
-                    >
-                    <img
-                      src="../assets/images/bailly-app-dark.svg"
-                      alt="Bailly.app"
-                      class="h-7 w-auto max-w-none hidden dark:block"
-                    >
+                    <span class="inline-flex items-center gap-2">
+                      <img
+                        src="/favicon/favicon-96x96.png"
+                        alt=""
+                        class="h-7 w-auto rounded-sm"
+                      >
+                      <span class="font-sans text-lg font-extrabold tracking-tight text-primary">DDGP</span>
+                    </span>
                   </span>
                 </a>
               </NuxtLink>
@@ -189,7 +187,7 @@
           icon="i-lucide-party-popper"
           color="secondary"
           variant="ghost"
-          aria-label="Nouveautés"
+          aria-label="Novidades"
           class="p-2.5 md:hidden"
           :ui="{ leadingIcon: 'size-5' }"
         />
@@ -199,7 +197,7 @@
           icon="i-lucide-heart"
           color="primary"
           variant="ghost"
-          aria-label="Nous soutenir"
+          aria-label="Apoiar"
           class="p-2.5 md:hidden"
           :ui="{ leadingIcon: 'size-5' }"
         />

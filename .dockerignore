@@ -10,7 +10,8 @@
 **/dist
 **/test-results
 **/playwright-report
-apps/api/database
+apps/api/database/*
+!apps/api/database/bailly-rev6.db.gz
 apps/api/morpheus-data
 apps/api/src/morpheus/stemlib-manifest.mjs
 apps/api/worker-configuration.d.ts

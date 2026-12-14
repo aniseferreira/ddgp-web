@@ -22,3 +22,4 @@ src/morpheus/stemlib-manifest.mjs
 worker-configuration.d.ts
 .wrangler/
 dist/
+!database/bailly-rev6.db.gz

@@ -9,7 +9,7 @@ export default defineAppConfig({
   ui: {
     // The palette « Grèce classique » (cf. `assets/css/theme.css`).
     colors: {
-      primary: "terracotta",
+      primary: "aegean",
       secondary: "aegean",
       info: "aegean",
       success: "myrtle",
@@ -63,7 +63,7 @@ export default defineAppConfig({
         {
           color: "primary",
           variant: "solid",
-          class: "text-(--ui-color-warning-100) dark:text-(--ui-color-warning-950) hover:bg-(--ui-color-primary-700) active:bg-(--ui-color-primary-700) aria-expanded:bg-(--ui-color-primary-700) dark:hover:bg-(--ui-color-primary-300) dark:active:bg-(--ui-color-primary-300) dark:aria-expanded:bg-(--ui-color-primary-300)",
+          class: "text-(--ui-color-primary-100) dark:text-(--ui-color-primary-900) hover:bg-(--ui-color-primary-700) active:bg-(--ui-color-primary-700) aria-expanded:bg-(--ui-color-primary-700) dark:hover:bg-(--ui-color-primary-300) dark:active:bg-(--ui-color-primary-300) dark:aria-expanded:bg-(--ui-color-primary-300)",
         },
         {
           color: "secondary",

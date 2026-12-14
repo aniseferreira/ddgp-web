@@ -68,20 +68,20 @@
   /**
    * A reminder of the search options that aren't the default ones, and of the
    * wildcards, above the results (e.g. « Entrées finissant par « λογος » ·
-   * diacritiques respectés »).
+   * diacríticos respeitados »).
    */
   const optionsSummary = computed((): string | undefined => {
     if ((defaultOptions.value && !wildcards.value) || !toSearchQuery(query.value)) return undefined;
     const term = `«\u00a0${toSearchQuery(query.value)}\u00a0»`;
     const parts = [
       {
-        start: wildcards.value ? `Entrées commençant par ${term}` : "",
-        contains: `Entrées contenant ${term}`,
-        end: `Entrées finissant par ${term}`,
-        exact: wildcards.value ? `Entrées correspondant à ${term}` : `Entrée identique à ${term}`,
+        start: wildcards.value ? `Verbetes começando com ${term}` : "",
+        contains: `Verbetes contendo ${term}`,
+        end: `Verbetes terminando com ${term}`,
+        exact: wildcards.value ? `Verbetes correspondentes a ${term}` : `Verbete idêntico a ${term}`,
       }[position.value],
-      wildcards.value ? "?\u00a0: une lettre, *\u00a0: plusieurs" : "",
-      diacriticSensitive.value ? "diacritiques respectés" : "",
+      wildcards.value ? "?\u00a0: uma letra, *\u00a0: várias" : "",
+      diacriticSensitive.value ? "diacríticos respeitados" : "",
     ].filter(Boolean);
     const summary = parts.join(" · ");
     return summary.charAt(0).toUpperCase() + summary.slice(1);
@@ -410,7 +410,7 @@
   const footer = computed((): string | undefined => {
     const others = (result.value?.countAll ?? 0) - (result.value?.count ?? 0);
     if (others <= 0) return undefined;
-    return `+ ${formatCount(others)} ${others === 1 ? "autre résultat" : "autres résultats"} (affinez votre recherche)`;
+    return `+ ${formatCount(others)} ${others === 1 ? "outro resultado" : "outros resultados"} (refine sua busca)`;
   });
 
   /**
@@ -418,8 +418,8 @@
    * (`resultQuery`), the next one pending meanwhile (cf. `answered`).
    */
   const emptyText = computed((): string => {
-    if (status.value === "error") return "La recherche a échoué. Veuillez réessayer.";
-    return `Aucun résultat pour «\u00a0${resultQuery.value}\u00a0».`;
+    if (status.value === "error") return "A busca falhou. Tente novamente.";
+    return `Nenhum resultado para «\u00a0${resultQuery.value}\u00a0».`;
   });
 
   /**
@@ -569,7 +569,7 @@
         :aria-expanded="shown"
         :aria-controls="listId"
         :aria-activedescendant="activeDescendant"
-        :aria-label="`Rechercher une entrée (${transliterating ? 'translittération' : 'beta code'} ou grec)`"
+        :aria-label="`Buscar um verbete (${transliterating ? 'transliteração' : 'beta code'} ou grego)`"
         :lang="transliterating ? 'grc-Latn' : 'grc'"
         :placeholder="placeholder"
         autocomplete="off"
@@ -598,7 +598,7 @@
           size="sm"
           class="p-0"
           :ui="{ leadingIcon: 'size-5' }"
-          aria-label="Effacer la recherche"
+          aria-label="Limpar busca"
           @click.stop="clear"
         />
         <UIcon
@@ -621,7 +621,7 @@
           variant="soft"
           size="sm"
           class="min-w-6 justify-center"
-          :aria-label="slow ? 'Recherche en cours' : undefined"
+          :aria-label="slow ? 'Buscando' : undefined"
         >
           <UIcon
             v-if="slow"

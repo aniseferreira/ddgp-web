@@ -47,46 +47,46 @@
   const TIPS: Tip[] = [
     {
       id: "citation",
-      text: ["Citez une entrée en APA, MLA, ISO 690 ou Chicago."],
-      action: { label: "Citer", icon: "i-lucide-quote", citation: true },
+      text: ["Cite um verbete em APA, MLA, ISO 690 ou Chicago."],
+      action: { label: "Citar", icon: "i-lucide-quote", citation: true },
     },
-    { id: "zotero", text: ["Enregistrez une entrée d'un clic avec Zotero."] },
+    { id: "zotero", text: ["Salve um verbete com um clique usando o Zotero."] },
     {
       id: "betacode",
-      text: ["Tapez le grec en beta code\u00a0: ", { search: "lo/gos" }, " donne λόγος."],
+      text: ["Digite o grego em beta code\u00a0: ", { search: "lo/gos" }, " gera λόγος."],
       when: () => inputMode.value !== InputMode.Transliteration,
     },
     {
       id: "inflected",
-      text: ["Une forme fléchie mène à son lemme."],
+      text: ["Uma forma flexionada leva ao seu lema."],
       action: { label: "ἔλυσα", icon: SEARCH_ICON, search: "ἔλυσα" },
       when: () => inflectedForms.value,
     },
     {
       id: "wildcards",
-      text: ["Jokers\u00a0: ", { kbd: "?" }, " remplace une lettre, ", { kbd: "*" }, " plusieurs."],
+      text: ["Curingas\u00a0: ", { kbd: "?" }, " substitui uma letra, ", { kbd: "*" }, " várias."],
       action: { label: "λ?γος", icon: SEARCH_ICON, search: "λ?γος" },
     },
     {
       id: "options",
-      text: ["Cherchez une terminaison, avec ou sans accents."],
-      action: { label: "Options", icon: "i-lucide-list-filter", options: true },
+      text: ["Busque uma terminação, com ou sem acentos."],
+      action: { label: "Opções", icon: "i-lucide-list-filter", options: true },
     },
     {
       id: "sync",
-      text: ["Vos signets sur tous vos appareils, sans compte."],
-      action: { label: "Synchroniser", icon: "i-lucide-cloud", to: "/signets", point: "sync-bookmarks" },
+      text: ["Seus favoritos em todos os seus dispositivos, sem cadastro."],
+      action: { label: "Sincronizar", icon: "i-lucide-cloud", to: "/signets", point: "sync-bookmarks" },
       when: () => !bookmarksSynchronized(),
     },
     {
       id: "arrows",
-      text: ["Les touches ", { kbd: "←" }, " et ", { kbd: "→" }, " mènent aux entrées voisines."],
+      text: ["As teclas ", { kbd: "←" }, " e ", { kbd: "→" }, " levam aos verbetes vizinhos."],
       when: () => window.matchMedia("(pointer: fine)").matches,
     },
     {
       id: "fonts",
-      text: ["Lisez le grec dans la police de votre choix."],
-      action: { label: "Préférences", icon: "i-lucide-sliders-horizontal", to: encodeURI("/préférences"), point: "reading" },
+      text: ["Leia o grego na fonte de sua preferência."],
+      action: { label: "Preferências", icon: "i-lucide-sliders-horizontal", to: encodeURI("/préférences"), point: "reading" },
     },
   ];
 
@@ -191,7 +191,7 @@
             v-else
             type="button"
             :class="INLINE_BUTTON_GOLD"
-            :aria-label="`Rechercher «\u00a0${part.search}\u00a0»`"
+            :aria-label="`Buscar «\u00a0${part.search}\u00a0»`"
             @click="search(part.search)"
           >
             <UIcon
@@ -218,7 +218,7 @@
             v-else
             type="button"
             :class="INLINE_BUTTON_GOLD"
-            :aria-label="tip.action.search ? `Rechercher «\u00a0${tip.action.search}\u00a0»` : undefined"
+            :aria-label="tip.action.search ? `Buscar «\u00a0${tip.action.search}\u00a0»` : undefined"
             @click="act(tip.action)"
           >
             <UIcon

@@ -136,12 +136,12 @@
 
 <template>
   <section
-    aria-label="Le Bailly ouvert au hasard"
+    aria-label="DDGP aberto ao acaso"
     data-random-opening
     class="relative flex flex-col"
   >
     <!-- The opened page, framed like the about page's hero: the neighbors above and below. -->
-    <div class="rounded-xl border-2 border-terracotta-700 px-3 py-3 shadow-[inset_0_0_0_5px_var(--app-page-bg),inset_0_0_0_6px_var(--color-terracotta-700)] sm:px-5 sm:py-4 dark:border-terracotta-700 dark:shadow-[inset_0_0_0_5px_var(--app-page-bg),inset_0_0_0_6px_var(--color-terracotta-700)]">
+    <div class="rounded-xl border-2 border-aegean-700 px-3 py-3 shadow-[inset_0_0_0_5px_var(--app-page-bg),inset_0_0_0_6px_var(--color-aegean-700)] sm:px-5 sm:py-4 dark:border-aegean-700 dark:shadow-[inset_0_0_0_5px_var(--app-page-bg),inset_0_0_0_6px_var(--color-aegean-700)]">
       <template
         v-for="position in (['previous', 'main', 'next'] as const)"
         :key="position"
@@ -156,7 +156,7 @@
         -->
         <div
           v-if="position === 'main'"
-          class="h-80 border-y border-terracotta-700/25 py-2 dark:border-terracotta-600/30"
+          class="h-80 border-y border-aegean-700/25 py-2 dark:border-aegean-600/30"
           :aria-busy="loading"
         >
           <EntryCard
@@ -183,7 +183,7 @@
             v-else-if="failed"
             class="flex h-full items-center justify-center p-4 text-center text-muted"
           >
-            L'entrée n'a pas pu être chargée.
+            Não foi possível carregar o verbete.
           </p>
           <div
             v-else
@@ -206,7 +206,7 @@
             v-if="shown?.siblings[position]"
             :to="entryRoute(shown.siblings[position].uri)"
             rel="nofollow"
-            :aria-label="`${position === 'previous' ? 'Entrée précédente' : 'Entrée suivante'}\u00a0: ${greek.text(shown.siblings[position].word)}`"
+            :aria-label="`${position === 'previous' ? 'Verbete anterior' : 'Verbete seguinte'}\u00a0: ${greek.text(shown.siblings[position].word)}`"
             class="block rounded-md px-4 py-1 opacity-60 transition-opacity hover:opacity-100 focus-visible:opacity-100"
           >
             <span class="line-clamp-1 font-serif text-sm/6"><strong>{{ greek.text(shown.siblings[position].word) }}</strong> <span class="text-muted">{{ greek.text(rest(shown.siblings[position])) }}</span></span>
@@ -225,7 +225,7 @@
         variant="ghost"
         class="hover:bg-(--app-page-hover) active:bg-(--app-page-active)"
         icon="i-lucide-dices"
-        label="Ouvrir à une autre page"
+        label="Abrir em outra página"
         :loading="loading"
         @click="draw()"
       />
@@ -234,7 +234,7 @@
       class="sr-only"
       role="status"
     >
-      {{ failed ? "L'entrée n'a pas pu être chargée." : shown ? `Entrée ouverte\u00a0: ${greek.text(shown.entry.word)}` : "" }}
+      {{ failed ? "Não foi possível carregar o verbete." : shown ? `Verbete aberto\u00a0: ${greek.text(shown.entry.word)}` : "" }}
     </p>
   </section>
 </template>

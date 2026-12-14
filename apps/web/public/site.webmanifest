@@ -1,6 +1,6 @@
 {
-  "name": "Bailly.app",
-  "short_name": "Bailly",
+  "name": "DDGP — Dicionário Digital Grego-Português",
+  "short_name": "DDGP",
   "icons": [
     {
       "src": "/favicon/web-app-manifest-192x192.png",
@@ -28,6 +28,6 @@
     }
   ],
   "theme_color": "#f5f2ea",
-  "background_color": "#782e21",
+  "background_color": "#00549f",
   "display": "standalone"
 }

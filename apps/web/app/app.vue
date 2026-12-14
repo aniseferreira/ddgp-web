@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import type { ToasterProps } from "@nuxt/ui";
-  import { fr } from "@nuxt/ui/locale";
+  import { pt_br } from "@nuxt/ui/locale";
   import { SITE_URL } from "#shared/utils/site";
 
   /**
@@ -52,7 +52,7 @@
   -->
   <UApp
     :toaster="toaster"
-    :locale="fr"
+    :locale="pt_br"
   >
     <NuxtLayout>
       <NuxtPage />

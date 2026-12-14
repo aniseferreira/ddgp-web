@@ -1,22 +1,21 @@
 <script setup lang="ts">
   import AppNavHorizontal from "./AppNavHorizontal.vue";
 
-  /** A link of the header's menu. */
   export type HeaderLink = { label: string; icon: string; to: string };
 
   const items: HeaderLink[] = [
     {
-      label: "Signets",
+      label: "Favoritos",
       icon: "i-lucide-bookmark",
       to: "/signets",
     },
     {
-      label: "Préférences",
+      label: "Preferências",
       icon: "i-lucide-sliders-horizontal",
       to: encodeURI("/préférences"),
     },
     {
-      label: "À propos",
+      label: "Sobre",
       icon: "i-lucide-info",
       to: encodeURI("/à-propos"),
     },
@@ -24,6 +23,5 @@
 </script>
 
 <template>
-  <!-- @TODO Add a horizontal/verical navigation switch. -->
   <AppNavHorizontal :items="items" />
 </template>

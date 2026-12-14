@@ -31,7 +31,7 @@
       storedTab.value = value;
     },
   });
-  const tabItems = [{ label: "Traitement de texte", value: "text" }, { label: "LaTeX et Zotero", value: "bib" }];
+  const tabItems = [{ label: "Editor de texto", value: "text" }, { label: "LaTeX e Zotero", value: "bib" }];
   const chooseTab = (value: string | number): void => {
     if (value === "text" || value === "bib") tab.value = value;
   };
@@ -57,7 +57,7 @@
       storedScope.value = value;
     },
   });
-  const scopeItems = [{ label: "Cette entrée", value: "entry" }, { label: "L'ouvrage", value: "work" }];
+  const scopeItems = [{ label: "Este verbete", value: "entry" }, { label: "A obra", value: "work" }];
   const chooseScope = (value: unknown): void => {
     if (value === "entry" || value === "work") scope.value = value;
   };
@@ -94,9 +94,9 @@
   const parts = computed(() => [
     {
       key: "entry" as const,
-      title: "Dans le texte ou en note",
+      title: "No texto ou em nota",
       headingId: entryHeadingId,
-      selectLabel: "Forme de la référence",
+      selectLabel: "Formato da referência",
       items: formItems.value,
       value: form.value,
       open: undefined,
@@ -111,9 +111,9 @@
     },
     {
       key: "work" as const,
-      title: "En bibliographie",
+      title: "Na bibliografia",
       headingId: workHeadingId,
-      selectLabel: "Norme de la bibliographie",
+      selectLabel: "Norma bibliográfica",
       items: styleItems,
       value: style.value,
       open: styleOpen.value,
@@ -135,7 +135,7 @@
    * style and the entry, as the reports of the text's errors (`à-propos.vue`).
    */
   const reportUrl = computed(() =>
-    `mailto:contact@bailly.app?subject=${encodeURIComponent(`Citation ${CITATION_STYLE_LABELS[style.value]}\u00a0: ${citedLemma(props.entry)}`)}`);
+    `mailto:ddgp.fclar@unesp.br?subject=${encodeURIComponent(`Citação ${CITATION_STYLE_LABELS[style.value]}\u00a0: ${citedLemma(props.entry)}`)}`);
 
   /**
    * The entry, or the dictionary, as a BibLaTeX record (cf. `biblatexEntry`,
@@ -194,10 +194,10 @@
       } else {
         await navigator.clipboard.writeText(text);
       }
-      toast.add({ title: "Référence copiée", icon: "i-lucide-circle-check", color: "success" });
+      toast.add({ title: "Referência copiada", icon: "i-lucide-circle-check", color: "success" });
       return true;
     } catch {
-      toast.add({ title: "La référence n'a pas pu être copiée", icon: "i-lucide-circle-alert", color: "error" });
+      toast.add({ title: "Não foi possível copiar a referência", icon: "i-lucide-circle-alert", color: "error" });
       return false;
     }
   };
@@ -262,9 +262,9 @@
               class="mt-0.5 size-4 shrink-0"
             />
             <span>
-              Suit la norme choisie pour la bibliographie,
+              Segue a norma escolhida para a bibliografia,
               <!-- Never the style's name alone on a line. -->
-              <span class="whitespace-nowrap">ci-dessous{{ NBSP }}:
+              <span class="whitespace-nowrap">abaixo{{ NBSP }}:
                 <button
                   type="button"
                   class="link cursor-pointer text-default"
@@ -273,8 +273,8 @@
             </span>
           </div>
           <CopyBox
-            label="Copier la référence"
-            copied-label="Référence copiée"
+            label="Copiar referência"
+            copied-label="Referência copiada"
             :copy="() => copy(part.key)"
           >
             <!-- Our own references (their lemma escaped, cf. `utils/citation.ts`). -->
@@ -297,35 +297,35 @@
             :id="biblatexHeadingId"
             class="font-semibold text-highlighted"
           >
-            En BibLaTeX
+            Em BibLaTeX
           </h3>
           <USelect
             :model-value="scope"
             :items="scopeItems"
             size="xs"
-            aria-label="Objet de l'entrée BibLaTeX"
+            aria-label="Objeto do registro BibLaTeX"
             class="w-36"
             @update:model-value="chooseScope"
           />
         </div>
         <div class="flex items-center justify-between gap-3">
           <p class="text-muted">
-            Pour LaTeX, Zotero, JabRef…
+            Para LaTeX, Zotero, JabRef…
           </p>
           <UButton
             icon="i-lucide-download"
-            label="Fichier .bib"
+            label="Arquivo .bib"
             color="neutral"
             variant="outline"
             size="xs"
             class="shrink-0 rounded-md"
-            aria-label="Télécharger le fichier BibLaTeX"
+            aria-label="Baixar arquivo BibLaTeX"
             @click="downloadBiblatex"
           />
         </div>
         <CopyBox
-          label="Copier l'entrée BibLaTeX"
-          copied-label="Entrée BibLaTeX copiée"
+          label="Copiar registro BibLaTeX"
+          copied-label="Registro BibLaTeX copiado"
           :copy="() => copy('biblatex')"
         >
           <pre class="font-mono text-xs/5 whitespace-pre-wrap wrap-anywhere text-default"><span
@@ -347,11 +347,11 @@
           class="mt-0.5 size-4 shrink-0"
         />
         <span>
-          Un format vous paraît inexact&#8239;?
+          Algum formato parece incorreto&#8239;?
           <a
             :href="reportUrl"
             class="link"
-          >Écrivez-nous</a>.
+          >Escreva-nos</a>.
         </span>
       </p>
     </ClientOnly>

@@ -47,7 +47,7 @@
         autocomplete="off"
         data-slot="base"
         class="appearance-none transition-colors rounded-full px-3 py-2 gap-2 text-highlighted bg-default ring ring-inset ring-accented w-full border-0 placeholder:text-dimmed group-not-only:group-first:rounded-e-none group-not-only:group-last:rounded-s-none group-not-last:group-not-first:rounded-none focus-visible:outline-3 focus-visible:ring-primary ps-10 pe-10 shadow-xs text-base/6 outline-transparent"
-        :aria-label="`Rechercher une entrée (${transliterating ? 'translittération' : 'beta code'} ou grec)`"
+        :aria-label="`Buscar um verbete (${transliterating ? 'transliteração' : 'beta code'} ou grego)`"
         autocapitalize="off"
         autocorrect="off"
         spellcheck="false"
@@ -74,7 +74,7 @@
     <button
       type="button"
       data-slot="base"
-      aria-label="Entrées consultées récemment"
+      aria-label="Verbetes consultados recentemente"
       :class="[BUTTON, 'p-2']"
     >
       <UIcon
@@ -86,7 +86,7 @@
     <button
       type="button"
       data-slot="base"
-      aria-label="Options de recherche"
+      aria-label="Opções de busca"
       :class="[BUTTON, 'px-3 py-2 [--card-highlight:var(--ui-primary)]']"
     >
       <div
