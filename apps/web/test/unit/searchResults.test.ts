@@ -11,7 +11,7 @@ describe("searchResultGroups", () => {
       entry("logios", "λόγιος", "λόγιος, α, ον habile", false),
       entry("logo", "λογῶ", "λογῶ, ῶ compter", true, true),
     ]);
-    expect(groups.map(group => group.label)).toEqual(["Correspondances exactes", "Autres entrées"]);
+    expect(groups.map(group => group.label)).toEqual(["Correspondências exatas", "Outras entradas"]);
     expect(groups.flatMap(group => group.items.map(item => [item.index, item.uri]))).toEqual([[0, "logos"], [1, "logo"], [2, "logios"]]);
     expect(groups[0]!.items[0]).toMatchObject({ key: "logos", word: "λόγος", rest: ", ου (ὁ) parole", nested: false, isMorpheus: false });
     expect(groups[0]!.items[1]!.isMorpheus).toBe(true);

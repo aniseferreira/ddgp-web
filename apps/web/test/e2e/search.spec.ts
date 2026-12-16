@@ -83,7 +83,7 @@ test.describe("search bar", () => {
     await searchInput(page).fill("logos");
     await expect(searchInput(page)).toHaveValue("λογος");
     const results = searchResults(page);
-    await expect(results.getByText("Correspondances exactes")).toBeVisible();
+    await expect(results.getByText("Correspondências exatas")).toBeVisible();
     await expect(results.getByRole("option").filter({ hasText: "λόγος" }).first()).toBeVisible();
     await expect(page.locator("header [data-slot=trailing]")).toHaveText(/\d+/);
   });

@@ -3,9 +3,9 @@
   import type { TagKey } from "~/idb";
 
   useSeoMeta({
-    title: "Signets",
+    title: "Favoritos",
     description:
-      "Consultez et gérez vos favoris ainsi que vos étiquettes personnalisées.",
+      "Consulte e gerencie seus verbetes favoritos e suas etiquetas personalizadas.",
   });
 
   const bookmarksStore = useBookmarksStore();
@@ -44,7 +44,7 @@
    * their number of entries.
    */
   const toc = computed((): TocGroup[] => [
-    { key: "favorites", id: groupId("favorites"), name: "Favoris", color: "Yellow", icon: "i-bailly-star-filled", count: starredEntries.value.length, active: true },
+    { key: "favorites", id: groupId("favorites"), name: "Favoritos", color: "Yellow", icon: "i-bailly-star-filled", count: starredEntries.value.length, active: true },
     ...sortedTags.value.map(tag => ({
       key: tag.key,
       id: groupId(tag.key),
@@ -209,12 +209,12 @@
           room.
         -->
         <h1 class="sr-only">
-          Mes signets
+          Meus favoritos
         </h1>
 
         <div
           role="group"
-          aria-label="Étiquettes"
+          aria-label="Etiquetas"
           class="flex flex-wrap rounded-lg border border-accented bg-default shadow-xs [--card-highlight:var(--ui-primary)] [--field-inner-radius:calc(var(--radius-lg)-1px)] lg:flex-nowrap lg:gap-2 lg:border-0 lg:bg-transparent lg:shadow-none"
         >
           <!--
@@ -252,11 +252,11 @@
               color="neutral"
               variant="soft"
               :disabled="!activeItems.length"
-              :placeholder="initialized ? 'Aucune étiquette' : undefined"
-              :search-input="activeItems.length >= ACTIVE_FILTER_FROM && { placeholder: 'Filtrer…', autofocus: !activeOpenedByTouch, ui: { base: 'rounded-none shadow-none' } }"
+              :placeholder="initialized ? 'Nenhuma etiqueta' : undefined"
+              :search-input="activeItems.length >= ACTIVE_FILTER_FROM && { placeholder: 'Filtrar…', autofocus: !activeOpenedByTouch, ui: { base: 'rounded-none shadow-none' } }"
               :content="{ side: 'bottom', sideFlip: false, positionStrategy: 'absolute' }"
               :portal="pageScroller ?? true"
-              aria-label="Étiquette active"
+              aria-label="Etiqueta ativa"
               class="h-full min-w-0 grow"
               :ui="{ base: `h-full gap-2 rounded-none ps-3 shadow-none outline-transparent max-lg:rounded-bl-(--field-inner-radius) ${SELECT_BACKGROUND}`, leading: 'static shrink-0 ps-0', content: 'z-30' }"
               @update:model-value="(key: TagKey) => bookmarksStore.setCurrentTag(key)"
@@ -337,22 +337,22 @@
         -->
         <BookmarksGuideCard
           v-if="showGuide"
-          title="Organiser vos entrées"
+          title="Organize seus verbetes"
           icon="i-bailly-bookmark-filled"
           title-id="signets-organiser"
           tint="primary"
           @dismiss="guideDismissed = true"
         >
           <p class="mb-2">
-            Les entrées que vous ajoutez aux
+            Os verbetes que você adiciona aos
             <span
               data-tag-color="Yellow"
               class="whitespace-nowrap font-bold text-tag-text"
             ><UIcon
               name="i-bailly-star-filled"
               :class="INLINE_ICON"
-            /> favoris</span>
-            depuis leur barre d'outils se retrouvent ici, comme celles que vous rangerez sous une
+            /> favoritos</span>
+            pela barra de ferramentas aparecem aqui, assim como aqueles organizados sob uma
             <button
               type="button"
               :class="INLINE_BUTTON"
@@ -361,11 +361,11 @@
               <UIcon
                 name="i-lucide-tag-plus"
                 class="size-4 shrink-0"
-              />Nouvelle étiquette
+              />Nova etiqueta
             </button>.
           </p>
           <p class="mb-2">
-            Créer une étiquette la rend
+            Criar uma etiqueta torna-a
             <button
               type="button"
               :class="INLINE_BUTTON"
@@ -374,17 +374,17 @@
               <UIcon
                 name="i-lucide-circle-dot"
                 class="size-4 shrink-0"
-              />active
-            </button>&nbsp;: elle est alors accessible en un clic depuis la barre d'outils de chaque
-            entrée. Vous pouvez en activer une autre depuis cette page.
+              />ativa
+            </button>&nbsp;: ela fica acessível com um clique na barra de ferramentas de cada
+            verbete. Você pode ativar outra etiqueta nesta página.
           </p>
           <p>
-            Vous pouvez également
+            Você também pode
             <span class="whitespace-nowrap font-semibold text-highlighted"><UIcon
               name="i-bailly-pin-filled"
               :class="INLINE_ICON"
-            /> épingler</span>
-            vos étiquettes pour les garder en haut. Par défaut, le
+            /> fixar</span>
+            suas etiquetas para mantê-las no topo. Por padrão, a
             <button
               type="button"
               :class="INLINE_BUTTON"
@@ -393,27 +393,26 @@
               <UIcon
                 name="i-lucide-layout-list"
                 class="size-4 shrink-0"
-              />tri
+              />ordenação
             </button>
-            des autres étiquettes se fait du plus récent au plus ancien.
+            das demais etiquetas vai da mais recente para a mais antiga.
           </p>
         </BookmarksGuideCard>
         <BookmarksGuideCard
           v-if="showKeep"
-          title="Conserver vos signets"
+          title="Mantenha seus favoritos salvos"
           icon="i-bailly-shield-check-filled"
           title-id="signets-conserver"
           tint="secondary"
           @dismiss="keepDismissed = true"
         >
           <p class="mb-2">
-            Vos signets sont enregistrés dans ce navigateur,
-            <strong class="font-semibold">sur cet appareil seulement</strong>&nbsp;: effacer les données de
-            navigation les supprime, et le navigateur peut aussi les effacer de lui-même si son
-            espace de stockage vient à manquer.
+            Seus favoritos são salvos neste navegador,
+            <strong class="font-semibold">apenas neste dispositivo</strong>&nbsp;: limpar os dados de
+            navegação os apaga, e o navegador também pode removê-los se faltar espaço de armazenamento.
           </p>
           <p class="mb-2">
-            Pour ne pas les perdre, vous pouvez les <button
+            Para não perdê-los, você pode <button
               type="button"
               :class="INLINE_BUTTON"
               @click="syncButton?.open()"
@@ -421,12 +420,12 @@
               <UIcon
                 name="i-lucide-cloud-upload"
                 class="size-4 shrink-0"
-              />Synchroniser
-            </button>&nbsp;: ils seront sauvegardés en ligne, en privé, et vous les retrouverez sur vos
-            autres appareils et navigateurs.
+              />Sincronizar
+            </button>&nbsp;: eles serão salvos online, de forma criptografada, para acesso em seus
+            outros dispositivos e navegadores.
           </p>
           <p>
-            Ou sauvegardez-les dans des <button
+            Ou salve-os em <button
               type="button"
               :class="INLINE_BUTTON"
               @click="filesMenu?.open()"
@@ -434,8 +433,8 @@
               <UIcon
                 name="i-lucide-folder-open"
                 class="size-4 shrink-0"
-              />Fichiers
-            </button> à garder en lieu sûr, puis importez-les pour les rétablir ou les transférer.
+              />Arquivos
+            </button> em local seguro e importe-os depois para restaurar ou transferir.
           </p>
         </BookmarksGuideCard>
 
@@ -445,15 +444,15 @@
           class="scroll-mt-[calc(var(--header-bottom)+var(--toc-height,0px)+var(--cards-gap))]"
           :tag="{
             key: 'favorites',
-            name: 'Favoris',
+            name: 'Favoritos',
             color: 'Yellow',
           }"
           :entries="starredEntries"
           favorites
           custom-icon="i-bailly-star-filled"
         >
-          Ajoutez à cette liste les entrées que vous souhaitez retrouver
-          facilement plus tard.
+          Adicione a esta lista os verbetes que deseja reencontrar
+          facilmente mais tarde.
         </BookmarkGroup>
 
         <!-- Tags -->
@@ -466,7 +465,7 @@
           :entries="bookmarksStore.entriesOf(tag.key)"
           editable
         >
-          Cette étiquette ne référence aucune entrée.
+          Esta etiqueta ainda não possui verbetes.
         </BookmarkGroup>
       </template>
       <!--
@@ -481,10 +480,10 @@
         color="error"
         variant="subtle"
         icon="i-lucide-circle-alert"
-        title="Vos signets n'ont pas pu être chargés"
-        description="Le stockage de ce navigateur est inaccessible (navigation privée, espace disque plein, données du site bloquées…)."
+        title="Não foi possível carregar seus favoritos"
+        description="O armazenamento deste navegador está inacessível (navegação privada, disco cheio, dados do site bloqueados…)."
         :ui="{ description: 'text-[color-mix(in_oklab,var(--ui-error)_55%,var(--ui-text-highlighted))] opacity-100' }"
-        :actions="[{ label: 'Réessayer', icon: 'i-lucide-rotate-cw', color: 'error', variant: 'outline', loading: retrying, onClick: retryLoading }]"
+        :actions="[{ label: 'Tentar novamente', icon: 'i-lucide-rotate-cw', color: 'error', variant: 'outline', loading: retrying, onClick: retryLoading }]"
       />
       <template v-else>
         <USkeleton

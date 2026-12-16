@@ -7,8 +7,8 @@
   definePageMeta({ headerCover: true });
 
   useSeoMeta({
-    title: "À propos",
-    description: "Le dictionnaire grec-français d'Anatole Bailly, révisé par Gérard Gréco et son équipe\u00a0: une application libre et gratuite pour le consulter.",
+    title: "Sobre",
+    description: "Dicionário Digital Grego-Português (DDGP): projeto lexicográfico desenvolvido na FCLAr / UNESP (Araraquara), parte dos Projetos Abertos em Letras Clássicas Digitais.",
   });
 
   const searchFocus = useSearchFocus();
@@ -17,18 +17,18 @@
    * Key figures of the 2020 digital edition (after its notice).
    */
   const figures = [
-    { value: "107 809", label: "entrées" },
-    { value: "327 936", label: "références" },
-    { value: "1 325", label: "auteurs cités" },
+    { value: "46 331", label: "verbetes" },
+    { value: "3", label: "modos de busca" },
+    { value: "100%", label: "livre e gratuito" },
   ];
 
   /**
    * The search demonstration: the same word typed in each input mode.
    */
   const searchInputs = [
-    { mode: "grec", text: "φυσις" },
+    { mode: "grego", text: "φυσις" },
     { mode: "beta code", text: "fusis" },
-    { mode: "translittération", text: "phusis" },
+    { mode: "transliteração", text: "phusis" },
   ];
 
   /**
@@ -36,10 +36,10 @@
    * table of contents of the bookmarks page (filled there for an active group).
    */
   const bookmarkPills = [
-    { name: "Favoris", color: "Yellow", icon: "i-bailly-star-filled", count: 8, filled: false },
-    { name: "Homère", color: "Blue", icon: "i-bailly-tag-filled", count: 12, filled: false },
-    { name: "Tragédie", color: "Orange", icon: "i-bailly-tag-filled", count: 5, filled: false },
-    { name: "Vocabulaire", color: "Green", icon: "i-bailly-tag-filled", count: 23, filled: false },
+    { name: "Favoritos", color: "Yellow", icon: "i-bailly-star-filled", count: 8, filled: false },
+    { name: "Homero", color: "Blue", icon: "i-bailly-tag-filled", count: 12, filled: false },
+    { name: "Tragédia", color: "Orange", icon: "i-bailly-tag-filled", count: 5, filled: false },
+    { name: "Vocabulário", color: "Green", icon: "i-bailly-tag-filled", count: 23, filled: false },
   ];
 
   /**
@@ -47,20 +47,20 @@
    */
   const features = {
     search: {
-      title: "Cherchez comme vous écrivez",
-      text: "En grec, en beta code ou en translittération\u00a0: les résultats s'affichent dès la première lettre.",
+      title: "Consulte como você escreve",
+      text: "Consulte escrevendo em grego, beta code ou transliteração: os resultados aparecem desde a primeira letra.",
     },
     inflected: {
-      title: "Partez d'une forme fléchie",
-      text: "L'analyseur morphologique intégré à la recherche retrouve le lemme d'une forme conjuguée ou déclinée.",
+      title: "Parta de uma forma flexionada",
+      text: "O analisador morfológico integrado (libmorpheus) identifica o lema de uma forma conjugada ou declinada.",
     },
     bookmarks: {
-      title: "Vos signets, sur tous vos appareils",
-      text: "Classez vos entrées par étiquettes, et synchronisez-les de manière chiffrée, sans avoir à créer de compte.",
+      title: "Seus favoritos, em todos os dispositivos",
+      text: "Organize seus verbetes por etiquetas e sincronize-os de forma criptografada, sem precisar criar conta.",
     },
     reading: {
-      title: "Une lecture sur mesure",
-      text: "Cinq polices, quatre tailles de texte, deux graisses et la translittération du grec au besoin.",
+      title: "Uma leitura sob medida",
+      text: "Cinco fontes gregas, quatro tamanhos de texto, dois pesos tipográficos e transliteração do grego quando necessário.",
     },
   };
 
@@ -84,11 +84,11 @@
    * size (in kB), to say what one downloads.
    */
   const resources = [
-    { title: "Préface d'Anatole Bailly", href: "/documents/préface-anatole-bailly.pdf", pages: 6, size: 75 },
-    { title: "Abréviations et signes usuels", href: "/documents/abréviations-signes-usuels.pdf", pages: 5, size: 49 },
-    { title: "Liste des auteurs et des ouvrages", href: "/documents/liste-auteurs-ouvrages.pdf", pages: 59, size: 319 },
-    { title: "Mesures", href: "/documents/mesures.pdf", pages: 7, size: 77 },
-    { title: "Notice de l'édition 2020", href: "/documents/notice-édition-2020.pdf", pages: 6, size: 85 },
+    { title: "Prefácio de Anatole Bailly (edição histórica)", href: "/documents/préface-anatole-bailly.pdf", pages: 6, size: 75 },
+    { title: "Abreviações e sinais usuais", href: "/documents/abréviations-signes-usuels.pdf", pages: 5, size: 49 },
+    { title: "Lista de autores e obras", href: "/documents/liste-auteurs-ouvrages.pdf", pages: 59, size: 319 },
+    { title: "Medidas antigas", href: "/documents/mesures.pdf", pages: 7, size: 77 },
+    { title: "Nota da edição digital 2020", href: "/documents/notice-édition-2020.pdf", pages: 6, size: 85 },
   ];
 
   type Link = { label: string; href: string };
@@ -128,41 +128,41 @@
   const FONTS: FontCredit[] = [
     {
       title: "Bailly Book",
-      description: "Fonte de lecture par défaut, sous-ensemble renommé de Gentium",
+      description: "Fonte de leitura padrão, subconjunto derivado de Gentium",
       authors: "SIL Global",
       licence: OFL,
       links: [
-        { label: "Licence", href: OFL_URL },
-        { label: "Fonte", href: "https://software.sil.org/gentium/" },
+        { label: "Licença", href: OFL_URL },
+        { label: "Fonte tipográfica", href: "https://software.sil.org/gentium/" },
       ],
     },
     ...["Artemisia", "Bodoni", "Didot", "Neohellenic"].map((name): FontCredit => ({
       title: `GFS ${name}`,
-      description: "Fonte de lecture au choix",
+      description: "Fonte de leitura opcional",
       authors: "Greek Font Society",
       licence: OFL,
       links: [
-        { label: "Licence", href: OFL_URL },
-        { label: "Fonte", href: "https://www.greekfontsociety-gfs.gr/" },
+        { label: "Licença", href: OFL_URL },
+        { label: "Fonte tipográfica", href: "https://www.greekfontsociety-gfs.gr/" },
       ],
     })),
     {
       title: "Inter",
-      description: "Fonte d'interface",
+      description: "Fonte de interface",
       authors: "Rasmus Andersson",
       licence: OFL,
       links: [
-        { label: "Licence", href: OFL_URL },
-        { label: "Fonte", href: "https://rsms.me/inter/" },
+        { label: "Licença", href: OFL_URL },
+        { label: "Fonte tipográfica", href: "https://rsms.me/inter/" },
       ],
     },
     {
       title: "IFAOGrec",
-      description: "Les caractères grecs les plus spécifiques",
+      description: "Caracteres gregos especializados e epigráficos",
       authors: "Jean-Luc Fournet, Ralph Hancock & Adam Bülow-Jacobsen",
-      licence: "Libre de tous droits",
+      licence: "Domínio público / livre de direitos",
       links: [
-        { label: "Fonte", href: "https://www.ifao.egnet.net/publications/outils/polices/#grec" },
+        { label: "Fonte tipográfica", href: "https://www.ifao.egnet.net/publications/outils/polices/#grec" },
       ],
     },
   ];
@@ -179,52 +179,58 @@
     note?: string;
   }[] = [
     {
-      title: "Application Bailly (bailly.app)",
+      title: "Dicionário Digital Grego-Português (DDGP)",
+      description: "Projetos Abertos em Letras Clássicas Digitais — FCLAr / UNESP (Araraquara)",
+      authors: "Equipe de Língua e Literatura Grega — FCLAr / UNESP",
+      note: "Corpus lexicográfico: DGP (1.ª e 2.ª ed.) e DDGP 3.2",
+    },
+    {
+      title: "Aplicação base Bailly (bailly.app)",
       authors: ["Antoine Boquet & Benjamin Georges", "Association pour la défense des humanités"],
       licence: "GNU Affero General Public License (AGPL-3.0-or-later)",
       links: [
-        { label: "Licence", href: "https://github.com/defense-humanites/bailly.app/#licence" },
-        { label: "Code source", href: "https://github.com/defense-humanites/bailly.app" },
+        { label: "Licença", href: "https://github.com/defense-humanites/bailly.app/#licence" },
+        { label: "Código-fonte", href: "https://github.com/defense-humanites/bailly.app" },
       ],
     },
     {
-      title: "Bailly 2020 Hugo Chávez",
+      title: "Bailly 2020 Hugo Chávez (estrutura de referência)",
       authors: "Gérard Gréco, André Charbonnet, Mark De Wilde, Bernard Maréchal",
       contributors: CONTRIBUTORS_2020,
-      licence: "Creative Commons Attribution – Pas d'Utilisation Commerciale – Pas de Modification (CC BY-NC-ND 4.0)",
+      licence: "Creative Commons Atribuição – NãoComercial – SemDerivações (CC BY-NC-ND 4.0)",
       links: [
-        { label: "Licence", href: "https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr" },
-        { label: "Source", href: "http://gerardgreco.free.fr/spip.php?article24" },
+        { label: "Licença", href: "https://creativecommons.org/licenses/by-nc-nd/4.0/deed.pt-br" },
+        { label: "Fonte", href: "http://gerardgreco.free.fr/spip.php?article24" },
       ],
-      note: "Version des données\u00a0: 28 février 2023",
+      note: "Versão dos dados de referência: 28 de fevereiro de 2023",
     },
     {
-      title: "Analyseur morphologique libmorpheus",
-      description: "Lemmatisation des mots recherchés",
+      title: "Analisador morfológico libmorpheus",
+      description: "Lematização das palavras pesquisadas",
       authors: [
-        "Gregory Crane et al. (université Tufts) pour le code originel de Morpheus",
-        "Antoine Boquet pour les composants originaux de libmorpheus"],
-      licence: "Mozilla Public License 2.0 et GNU Affero General Public License (MPL-2.0 et AGPL-3.0-or-later)",
+        "Gregory Crane et al. (Universidade Tufts) pelo código original do Morpheus",
+        "Antoine Boquet pelos componentes originais do libmorpheus"],
+      licence: "Mozilla Public License 2.0 e GNU Affero General Public License (MPL-2.0 e AGPL-3.0-or-later)",
       links: [
-        { label: "Licence", href: "https://github.com/defense-humanites/libmorpheus#license" },
-        { label: "Code source", href: "https://github.com/defense-humanites/libmorpheus" },
+        { label: "Licença", href: "https://github.com/defense-humanites/libmorpheus#license" },
+        { label: "Código-fonte", href: "https://github.com/defense-humanites/libmorpheus" },
       ],
     },
     {
-      title: "Convertisseur greek-conversion",
-      description: "Beta code, translittération et grec, dans la recherche et l'affichage",
+      title: "Conversor greek-conversion",
+      description: "Beta code, transliteração e grego politônico na busca e exibição",
       authors: "Antoine Boquet",
       licence: "MIT License",
       links: [
-        { label: "Licence", href: "https://github.com/defense-humanites/greek-conversion#license" },
-        { label: "Code source", href: "https://github.com/defense-humanites/greek-conversion" },
+        { label: "Licença", href: "https://github.com/defense-humanites/greek-conversion#license" },
+        { label: "Código-fonte", href: "https://github.com/defense-humanites/greek-conversion" },
       ],
     },
     // The fonts, in one item (their details in a window).
     {
-      title: "Fontes d'interface et de lecture",
+      title: "Fontes de interface e de leitura",
       description: FONTS.map(font => font.title).join(", "),
-      details: { label: "Détail des fontes", items: FONTS },
+      details: { label: "Detalhes das fontes", items: FONTS },
     },
   ];
 </script>
@@ -247,24 +253,19 @@
       cf. `layouts/default.vue`): its bottom margin then above it.
     -->
     <div class="p-4 md:px-16 md:pt-0 md:pb-16">
-      <section class="flex min-h-[calc(100svh-(6.5rem+1px)-2rem-var(--safe-inset-bottom,env(safe-area-inset-bottom,0px)))] flex-col items-center rounded-xl border-2 border-terracotta-700 px-3 pt-[clamp(1rem,3svh,3rem)] pb-[clamp(0.25rem,1svh,1rem)] text-center shadow-[inset_0_0_0_5px_var(--app-page-bg),inset_0_0_0_6px_var(--color-terracotta-700)] md:min-h-[calc(100svh-var(--header-height)-4rem-var(--safe-inset-bottom,env(safe-area-inset-bottom,0px)))] md:px-8 dark:border-terracotta-700 dark:shadow-[inset_0_0_0_5px_var(--app-page-bg),inset_0_0_0_6px_var(--color-terracotta-700)]">
+      <section class="flex min-h-[calc(100svh-(6.5rem+1px)-2rem-var(--safe-inset-bottom,env(safe-area-inset-bottom,0px)))] flex-col items-center rounded-xl border-2 border-aegean-700 px-3 pt-[clamp(1rem,3svh,3rem)] pb-[clamp(0.25rem,1svh,1rem)] text-center shadow-[inset_0_0_0_5px_var(--app-page-bg),inset_0_0_0_6px_var(--color-aegean-700)] md:min-h-[calc(100svh-var(--header-height)-4rem-var(--safe-inset-bottom,env(safe-area-inset-bottom,0px)))] md:px-8 dark:border-aegean-700 dark:shadow-[inset_0_0_0_5px_var(--app-page-bg),inset_0_0_0_6px_var(--color-aegean-700)]">
         <div class="my-auto flex w-full flex-col items-center">
-          <UIcon
-            name="i-bailly-bailly"
-            class="mb-[clamp(0.5rem,2svh,1.25rem)] size-[clamp(3rem,10svh,6rem)] shrink-0 md:size-[clamp(4rem,13svh,8rem)]"
-          />
           <h1 class="max-w-3xl font-serif text-2xl/[1.3] font-bold text-balance max-[25rem]:text-[1.375rem]/[1.3] md:text-4xl/[1.3] md:[@media(max-height:45rem)]:text-3xl/[1.3]">
-            Le dictionnaire grec-français d'Anatole&nbsp;Bailly, à portée de recherche
+            Dicionário Digital Grego-Português (DDGP)
           </h1>
           <p class="mt-[clamp(0.5rem,2svh,1.25rem)] max-w-2xl text-base text-pretty text-muted md:text-xl md:[@media(max-height:45rem)]:text-lg">
-            Le texte révisé par Gérard Gréco et son équipe, dans une application libre et
-            gratuite, pensée pour la lecture et la recherche, sans compte ni publicité.
+            Projeto digital aberto desenvolvido na FCLAr / UNESP (Araraquara), em Letras Clássicas Digitais, com créditos em <a href="https://hipatia.fclar.unesp.br" target="_blank" rel="noopener" class="underline hover:text-highlighted">hipatia.fclar.unesp.br</a>. Aqui com navegação do bailly.app cujos créditos estão abaixo.
           </p>
           <div class="mt-[clamp(1.25rem,4svh,2rem)] flex flex-wrap justify-center gap-2 md:gap-3">
             <UButton
               size="lg"
               icon="i-lucide-search"
-              label="Chercher un mot"
+              label="Buscar uma palavra"
               class="max-sm:px-2.5 max-[23.5rem]:gap-1.5 max-[23.5rem]:px-2 md:text-base"
               :ui="{ leadingIcon: 'md:size-6' }"
               @click="searchFocus.focus()"
@@ -276,13 +277,13 @@
               color="neutral"
               variant="outline"
               icon="i-lucide-heart"
-              label="Nous soutenir"
+              label="Apoiar o projeto"
               class="max-sm:px-2.5 max-[23.5rem]:gap-1.5 max-[23.5rem]:px-2 md:text-base"
               :ui="{ leadingIcon: 'md:size-6' }"
             />
           </div>
           <!-- Left out on a short window, as the cue's label: the icon keeps its size. -->
-          <dl class="mt-[clamp(0.75rem,3.5svh,3rem)] [@media(max-height:45rem)]:hidden grid w-full max-w-2xl grid-cols-3 gap-4 border-t border-terracotta-700/35 dark:border-terracotta-600/40 pt-[clamp(0.75rem,2.5svh,1.5rem)]">
+          <dl class="mt-[clamp(0.75rem,3.5svh,3rem)] [@media(max-height:45rem)]:hidden grid w-full max-w-2xl grid-cols-3 gap-4 border-t border-aegean-700/35 dark:border-aegean-600/40 pt-[clamp(0.75rem,2.5svh,1.5rem)]">
             <div
               v-for="figure in figures"
               :key="figure.label"
@@ -310,7 +311,7 @@
           color="neutral"
           size="sm"
           trailing-icon="i-lucide-chevron-down"
-          label="En savoir plus"
+          label="Saiba mais"
           class="hero-cue mt-[clamp(0.25rem,1.5svh,1.5rem)] shrink-0 flex-col gap-0 text-muted max-md:py-0"
           :ui="{ label: '[@media(max-height:45rem)]:sr-only', trailingIcon: 'size-4 md:size-5 [@media(max-height:45rem)]:size-6' }"
         />
@@ -326,7 +327,7 @@
           id="atouts"
           class="mb-8 scroll-mt-[calc(var(--header-bottom)+1.5rem)] text-center font-serif text-2xl/9 font-bold md:text-3xl/10"
         >
-          Ce que l'application apporte au texte
+          O que o aplicativo traz ao texto
         </h2>
         <!--
           Each card opens on its example, full bleed (an illustration, not a
@@ -475,7 +476,7 @@
           id="origine"
           class="text-center font-serif text-2xl/9 font-bold md:text-3xl/10"
         >
-          D'où vient le texte
+          De onde vem o texto
         </h2>
 
         <!--
@@ -485,172 +486,57 @@
         -->
         <div class="mt-10 grid gap-x-8 gap-y-10 lg:grid-cols-3 lg:gap-y-6">
           <p class="flex flex-col items-center text-xs font-semibold tracking-[0.2em] text-muted uppercase -mb-4 lg:col-span-2 lg:row-start-1 lg:mb-0">
-            Le texte
+            O léxico
             <span
               aria-hidden="true"
               class="mt-2 h-2 w-full rounded-t-md border-x border-t border-(--rule-color)/60 lg:w-[calc(100%+0.75rem)]"
             />
           </p>
 
-          <article class="flex flex-col gap-6 md:grid md:grid-cols-[16rem_minmax(0,1fr)] md:items-start md:gap-8 lg:flex lg:col-start-1 lg:row-start-2">
-            <div class="mx-auto aspect-[4/3] w-full max-w-sm overflow-hidden rounded-lg border border-(--rule-color) shadow-[0_0_0_4px_var(--app-page-bg),0_0_0_6px_var(--rule-color)] md:max-w-none">
-              <!--
-                Whole (contained, on the scan's paper, its own background:
-                dimmed with it in the dark theme): its first and last lines not cut.
-              -->
-              <img
-                src="/images/bailly-1935-rhinokeros.webp"
-                width="644"
-                height="483"
-                alt="L'entrée ῥινόκερως dans l'édition de 1935 (fac-similé)."
-                loading="lazy"
-                decoding="async"
-                class="size-full bg-[#fbfbfb] object-contain"
-              >
-            </div>
+          <article class="flex flex-col gap-4 lg:col-start-1 lg:row-start-2">
             <div class="min-w-0 max-md:text-center">
               <h3 class="font-serif text-lg/8 font-bold">
-                Le dictionnaire d'Anatole Bailly
+                O Dicionário Digital Grego-Português (DDGP)
               </h3>
               <p class="mt-2 text-muted">
-                L'ouvrage de référence des hellénistes francophones, paru en 1895 et maintes fois
-                réédité. Le texte de sa quatrième édition (1935) est passé dans le domaine public&#8239;; son
-                <a
-                  href="https://archive.org/details/BaillyDictionnaireGrecFrancais"
-                  target="_blank"
-                  rel="noopener"
-                  class="link"
-                >fac-similé</a> est disponible sur l'<em>Internet Archive</em>.
+                Projeto lexicográfico desenvolvido na Faculdade de Ciências e Letras da UNESP
+                (FCLAr, campus de Araraquara), integrante dos Projetos Abertos em Letras Clássicas
+                Digitais, voltado ao acesso livre e gratuito ao léxico do grego antigo em língua
+                portuguesa.
               </p>
             </div>
           </article>
 
-          <article class="flex flex-col gap-6 md:grid md:grid-cols-[16rem_minmax(0,1fr)] md:items-start md:gap-8 lg:flex lg:col-start-2 lg:row-start-2">
-            <div class="mx-auto aspect-[4/3] w-full max-w-sm overflow-hidden rounded-lg border border-(--rule-color) shadow-[0_0_0_4px_var(--app-page-bg),0_0_0_6px_var(--rule-color)] md:max-w-none">
-              <img
-                src="/images/bailly-2020-rhinokeros.webp"
-                width="720"
-                height="540"
-                alt="L'entrée ῥινόκερως dans l'édition PDF de 2020."
-                loading="lazy"
-                decoding="async"
-                class="size-full bg-white object-cover"
-              >
-            </div>
+          <article class="flex flex-col gap-4 lg:col-start-2 lg:row-start-2">
             <div class="min-w-0 max-md:text-center">
               <h3 class="font-serif text-lg/8 font-bold">
-                L'édition numérique de Gérard&nbsp;Gréco
+                O corpus lexicográfico de referência
               </h3>
               <p class="mt-2 text-muted">
-                Gérard Gréco et son équipe ont numérisé le texte, l'ont corrigé à la main d'après les
-                ouvrages de référence, puis ont mis à jour les étymologies et la toponymie, et finalement normalisé
-                les références&#8239;; ils l'ont intitulée <em>Bailly 2020 Hugo&nbsp;Chávez</em>. C'est leur texte que vous lisez ici. Une
-                <a
-                  href="http://gerardgreco.free.fr/spip.php?article24"
-                  target="_blank"
-                  rel="noopener"
-                  class="link"
-                >édition PDF</a> est disponible sur le site du projet.
+                O acervo tem como base o <strong>DGP</strong> (<em>Dicionário Grego-Português</em>,
+                1.ª e 2.ª edições) e o <strong>Dicionário Digital Grego-Português 3.2</strong>,
+                estruturados para consulta rápida, leitura crítica e pesquisa filológica.
               </p>
-              <p class="mt-2 text-sm text-muted font-semibold">
-                Les erreurs du texte se signalent à l'équipe de M.&nbsp;Gréco, en précisant l'entrée
-                concernée.
-              </p>
-              <div class="mt-4 flex flex-wrap gap-2 *:max-w-full max-md:justify-center">
-                <UButton
-                  :to="reportTextError"
-                  color="neutral"
-                  variant="outline"
-                  icon="i-lucide-flag"
-                  label="Signaler une erreur"
-                />
-                <UButton
-                  to="/documents/notice-édition-2020.pdf"
-                  target="_blank"
-                  color="neutral"
-                  variant="ghost"
-                  icon="i-lucide-file-text"
-                  label="Notice"
-                />
-              </div>
             </div>
           </article>
 
           <p class="flex flex-col items-center text-xs font-semibold tracking-[0.2em] text-muted uppercase -mb-4 lg:col-start-3 lg:row-start-1 lg:mb-0">
-            L'application
+            A aplicação
             <span
               aria-hidden="true"
               class="mt-2 h-2 w-full rounded-t-md border-x border-t border-(--rule-color)/60 lg:w-[calc(100%+0.75rem)]"
             />
           </p>
 
-          <article class="flex flex-col gap-6 md:grid md:grid-cols-[16rem_minmax(0,1fr)] md:items-start md:gap-8 lg:flex lg:col-start-3 lg:row-start-2">
-            <div
-              aria-hidden="true"
-              class="mx-auto flex aspect-[4/3] w-full max-w-sm items-center justify-center bg-primary/10 py-5 rounded-lg border border-(--rule-color) shadow-[0_0_0_4px_var(--app-page-bg),0_0_0_6px_var(--rule-color)] md:max-w-none"
-            >
-              <!--
-                The search bar in use and its results, in their current styles
-                (`search-surface`: the colors of the bar in use and of its
-                panels), a little smaller: the field focused, its count, the
-                history and options buttons (their separators inside the
-                field's ring, as in the bar); the « Entrées » label, the two
-                results of ῥινοκ, the first highlighted, a favorite.
-              -->
-              <div class="search-surface w-[88%] max-w-76 space-y-1.5">
-                <div class="flex h-9 items-center rounded-full bg-default text-sm text-highlighted shadow-xs ring ring-primary ring-inset outline-3 outline-primary/25">
-                  <span class="flex min-w-0 flex-1 items-center gap-2 ps-3 pe-2">
-                    <UIcon
-                      name="i-lucide-x"
-                      class="size-4 shrink-0 text-dimmed"
-                    />
-                    <span class="truncate">ῥινοκ</span>
-                    <span class="ms-auto rounded-md bg-elevated px-1.5 text-xs/5 text-muted tabular-nums">2</span>
-                  </span>
-                  <span class="relative flex h-full w-9 shrink-0 items-center justify-center before:absolute before:inset-y-px before:start-0 before:w-px before:bg-(--ui-border)">
-                    <UIcon
-                      name="i-lucide-history"
-                      class="size-4"
-                    />
-                  </span>
-                  <span class="relative flex h-full w-9 shrink-0 items-center justify-center before:absolute before:inset-y-px before:start-0 before:w-px before:bg-(--ui-border)">
-                    <UIcon
-                      name="i-lucide-list-filter"
-                      class="size-4"
-                    />
-                  </span>
-                </div>
-                <div class="search-panel rounded-md bg-default p-1 ring ring-default">
-                  <p class="px-2 pt-1.5 pb-1 text-[0.625rem]/4 tracking-wide text-muted uppercase">
-                    Entrées
-                  </p>
-                  <div class="flex items-start gap-2 rounded-md bg-(--app-highlight) p-2">
-                    <p class="line-clamp-2 font-serif text-xs/5 text-highlighted">
-                      <span class="font-semibold">ῥινόκερως</span>, ωτος (ὁ) [ῑ] rhinocéros, animal avec une corne sur le nez, Str. 774…
-                    </p>
-                    <UIcon
-                      name="i-bailly-star-filled"
-                      class="mt-0.5 size-4 shrink-0 text-favorite"
-                    />
-                  </div>
-                  <div class="p-2">
-                    <p class="line-clamp-2 font-serif text-xs/5">
-                      <span class="font-semibold">ῥινοκολούστης</span>, ου (ὁ) [ῑ] qui mutile le nez, Paus. 9, 25, 4. Étym. ῥίς, κολούω.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <article class="flex flex-col gap-4 lg:col-start-3 lg:row-start-2">
             <div class="min-w-0 max-md:text-center">
               <h3 class="font-serif text-lg/8 font-bold">
-                L'application Bailly
+                A plataforma web livre
               </h3>
               <p class="mt-2 text-muted">
-                Nous ne modifions pas le texte, mais nous le rendons consultable partout
-                ou presque, avec la recherche, l'analyse des formes fléchies, les signets
-                et les réglages de lecture. L'application est un logiciel libre, maintenu
-                de façon bénévole, régulièrement mis à jour et ouvert à vos suggestions
-                et contributions.
+                Baseada no software livre bailly.app, esta interface torna o léxico
+                acessível em qualquer dispositivo, com busca instantânea, análise de formas
+                flexionadas, favoritos sincronizados e ajustes tipográficos de leitura.
               </p>
               <div class="mt-4 flex flex-wrap gap-2 *:max-w-full max-md:justify-center">
                 <UButton
@@ -658,7 +544,7 @@
                   color="neutral"
                   variant="outline"
                   icon="i-lucide-message-circle"
-                  label="Signaler un problème"
+                  label="Relatar um problema"
                 />
                 <UButton
                   to="https://github.com/defense-humanites/bailly.app"
@@ -666,7 +552,7 @@
                   color="neutral"
                   variant="ghost"
                   icon="i-lucide-code"
-                  label="Code source"
+                  label="Código-fonte"
                 />
               </div>
             </div>
@@ -682,7 +568,7 @@
           id="ressources"
           class="mb-6 text-center font-serif text-2xl/9 font-bold md:text-3xl/10"
         >
-          Ressources
+          Recursos documentais do software livre bailly.app
         </h2>
         <ol class="mx-auto max-w-2xl text-center">
           <li
@@ -719,7 +605,7 @@
           id="credits"
           class="mb-6 text-center font-serif text-2xl/9 font-bold md:text-3xl/10"
         >
-          Crédits et licences
+          Créditos e licenças
         </h2>
         <div class="colophon mx-auto max-w-3xl text-center font-serif text-sm/6">
           <div
@@ -807,7 +693,7 @@
               -->
               <UModal
                 v-if="credit.contributors"
-                :title="`Contributeurs au ${credit.title}`"
+                :title="`Colaboradores: ${credit.title}`"
                 :ui="{ content: 'sm:max-w-2xl text-center', title: 'pe-8' }"
               >
                 <button
@@ -868,11 +754,11 @@
           a link's underline.
         -->
         <p class="mx-auto mt-8 max-w-3xl text-center text-sm text-muted before:mx-auto before:mb-6 before:block before:h-[6px] before:w-10 before:border-t-2 before:border-b before:border-(--rule-color)">
-          Ce que l'application garde de vos données, où et pour combien de temps&nbsp;:
+          Saiba o que a aplicação armazena localmente no seu dispositivo e como funciona a privacidade&nbsp;:
           <NuxtLink
             :to="encodeURI('/confidentialité')"
             class="link"
-          >confidentialité</NuxtLink>.
+          >política de privacidade</NuxtLink>.
         </p>
       </section>
     </div>
@@ -881,7 +767,7 @@
     <section
       v-if="FEATURES.aboutClosing"
       aria-labelledby="soutien"
-      class="cloth relative py-16 text-center text-terracotta-100 md:py-20"
+      class="cloth relative py-16 text-center text-aegean-100 md:py-20"
     >
       <div
         aria-hidden="true"
@@ -896,12 +782,11 @@
           id="soutien"
           class="text-gilt font-serif text-2xl/9 font-bold text-balance md:text-[1.75rem]/10"
         >
-          Un dictionnaire libre, porté par une association
+          Um dicionário aberto para a pesquisa e o ensino
         </h2>
         <p class="mx-auto mt-3 max-w-2xl text-pretty">
-          L'application Bailly est gratuite, comme le veut la licence de son texte, et libre par
-          choix. Vos dons couvrent ses frais d'entretien&nbsp;: nom de domaine, hébergement et outils de
-          développement.
+          O Dicionário Digital Grego-Português é gratuito e de acesso aberto, desenvolvido na FCLAr / UNESP
+          para estudantes, docentes e pesquisadores de grego antigo.
         </p>
         <div class="mt-8 flex flex-wrap justify-center gap-3">
           <UButton
@@ -909,8 +794,8 @@
             size="lg"
             color="warning"
             icon="i-lucide-heart"
-            label="Nous soutenir"
-            class="gilt-button text-terracotta-900"
+            label="Apoiar o projeto"
+            class="gilt-button text-aegean-900"
           />
           <UButton
             to="mailto:contact@bailly.app"
@@ -918,7 +803,7 @@
             color="neutral"
             variant="outline"
             icon="i-lucide-mail"
-            label="Nous écrire"
+            label="Entrar em contato"
             class="bg-transparent text-gold-100 ring-gold-200/60 hover:bg-white/10"
           />
         </div>
@@ -962,11 +847,11 @@
 
 /* The ornaments are in the cloth of the icon, like the hero frame. */
 .chapter {
-  --rule-color: var(--color-terracotta-700);
+  --rule-color: var(--color-aegean-700);
 }
 
 :global(.dark) .chapter {
-  --rule-color: var(--color-terracotta-600);
+  --rule-color: var(--color-aegean-600);
 }
 
 /*
@@ -974,7 +859,7 @@
  * theme, as the hero's and the random entry's (cf. `RandomOpening`).
  */
 :global(.dark) .chapter-framed {
-  --rule-color: var(--color-terracotta-700);
+  --rule-color: var(--color-aegean-700);
 }
 
 /* The scroll invitation bounces a few times once the page is shown. */
@@ -1023,11 +908,11 @@
   }
 }
 
-/* The binding cloth of the icon: terracotta, with faint fibers. */
+/* The binding cloth of the icon: aegean, with faint fibers. */
 .cloth {
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9 0.035' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='0.18'/%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.035 0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -1.6 1.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='0.08'/%3E%3C/svg%3E"),
-    linear-gradient(var(--color-terracotta-700), var(--color-terracotta-800));
+    linear-gradient(var(--color-aegean-700), var(--color-aegean-800));
 }
 </style>

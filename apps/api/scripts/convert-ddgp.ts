@@ -74,6 +74,50 @@ function escapeHtml(text: string): string {
     .replace(/"/g, "&quot;");
 }
 
+interface AbrevInfo {
+  descricao: string;
+  tipo: string;
+}
+
+const abrevPath = resolve("database/raw/abrev.json");
+const abrevMap: Record<string, AbrevInfo> = existsSync(abrevPath)
+  ? JSON.parse(readFileSync(abrevPath, "utf8"))
+  : {};
+
+function escapeAttr(text: string): string {
+  return escapeHtml(text).replace(/'/g, "&#39;");
+}
+
+// Ordena as chaves da maior para a menor para evitar casamento parcial (ex: "pós-hom." antes de "hom.")
+const abrevKeys = Object.keys(abrevMap).sort((a, b) => b.length - a.length);
+const abrevRegex = abrevKeys.length
+  ? new RegExp(
+      `(?<![\\p{L}\\p{N}_])(${abrevKeys
+        .map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+        .join("|")})(?![\\p{L}\\p{N}_])`,
+      "gu"
+    )
+  : null;
+
+function annotateLine(rawLine: string): string {
+  let html = escapeHtml(rawLine);
+
+  // Destaca blocos etimológicos entre colchetes [...] ou parênteses angulares 〈...〉
+  html = html.replace(/(\[[^\]]+\]|〈[^〉]+〉)/g, '<span class="etimo">$1</span>');
+
+  // Marca abreviaturas de autores (.autor-sc) e gramaticais/culturais (.abrev)
+  if (abrevRegex) {
+    html = html.replace(abrevRegex, (match) => {
+      const info = abrevMap[match] ?? abrevMap[match.toLowerCase()];
+      if (!info) return match;
+      const cls = info.tipo === "Nome de Autores e Obras" ? "autor-sc" : "abrev";
+      return `<span class="${cls}" title="${escapeAttr(info.descricao)}">${match}</span>`;
+    });
+  }
+
+  return html;
+}
+
 function formatPdescToHtml(pdesc: string): string {
   const normalized = pdesc.normalize("NFC").trim();
   if (!normalized) return "";
@@ -85,11 +129,20 @@ function formatPdescToHtml(pdesc: string): string {
 
   return paragraphs
     .map((block) => {
-      const lines = block
+      const rawLines = block
         .split(/\r?\n/)
-        .map((line) => escapeHtml(line.trim()))
+        .map((line) => line.trim())
         .filter(Boolean);
-      return `<p>${lines.join("<br>")}</p>`;
+
+      // Se o bloco começa com seção ♦ (ex: "♦ méd."), renderiza como .ddgp-sec
+      if (rawLines.length > 0 && rawLines[0].startsWith("♦")) {
+        const secHtml = `<div class="ddgp-sec">${annotateLine(rawLines[0])}</div>`;
+        if (rawLines.length === 1) return secHtml;
+        const restHtml = rawLines.slice(1).map(annotateLine).join("<br>");
+        return `${secHtml}<p>${restHtml}</p>`;
+      }
+
+      return `<p>${rawLines.map(annotateLine).join("<br>")}</p>`;
     })
     .join("\n");
 }

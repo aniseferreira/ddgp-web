@@ -7,8 +7,8 @@
   import { DEFAULT_PREFERENCES, type ReadingSize, type SyncablePreference } from "~/utils/preferences";
 
   useSeoMeta({
-    title: "Préférences",
-    description: "Réglez l'affichage des entrées et la recherche selon vos préférences.",
+    title: "Preferências",
+    description: "Ajuste a exibição dos verbetes e as opções de busca conforme suas preferências.",
   });
 
   const { preference, reset: resetPreferences } = usePreferences();
@@ -36,7 +36,7 @@
    * The accessible name of a control, telling whether it is synchronized.
    */
   const syncedLabel = (label: string, key: SyncablePreference): string =>
-    synced(key) ? `${label} (réglage synchronisé avec vos autres appareils)` : label;
+    synced(key) ? `${label} (configuração sincronizada com seus outros dispositivos)` : label;
   const colorMode = useColorMode();
 
   // The search preferences are shared with the options of the search bar.
@@ -54,9 +54,9 @@
   const tagSortItems = TAG_SORTS.map(value => ({ label: TAG_SORT_LABELS[value], value }));
 
   const themeItems: RadioGroupItem[] = [
-    { label: "Système", value: "system" },
-    { label: "Clair", value: "light" },
-    { label: "Sombre", value: "dark" },
+    { label: "Sistema", value: "system" },
+    { label: "Claro", value: "light" },
+    { label: "Escuro", value: "dark" },
   ];
 
   /**
@@ -67,13 +67,13 @@
     .map(([value, { label }]) => ({ label, value }))
     .sort((a, b) =>
       Number(b.value === DEFAULT_PREFERENCES.readingFont) - Number(a.value === DEFAULT_PREFERENCES.readingFont)
-      || a.label.localeCompare(b.label, "fr"));
+      || a.label.localeCompare(b.label, "pt-BR"));
 
   const readingSizeItems: RadioGroupItem[] = [
-    { label: "Petite", value: "small" },
-    { label: "Normale", value: "normal" },
+    { label: "Pequena", value: "small" },
+    { label: "Normal", value: "normal" },
     { label: "Grande", value: "large" },
-    { label: "Très grande", value: "larger" },
+    { label: "Muito grande", value: "larger" },
   ];
 
   const letterSizes: Record<ReadingSize, string> = {
@@ -84,13 +84,13 @@
   };
 
   const readingWeightItems: RadioGroupItem[] = [
-    { label: "Normale", value: "normal" },
-    { label: "Appuyée", value: "bold" },
+    { label: "Normal", value: "normal" },
+    { label: "Negrito", value: "bold" },
   ];
 
   const inputModeItems: RadioGroupItem[] = [
     { label: "Beta code", value: InputMode.BetaCode },
-    { label: "Translittération", value: InputMode.Transliteration },
+    { label: "Transliteração", value: InputMode.Transliteration },
   ];
 
   /**
@@ -147,7 +147,7 @@
         the page (its link in the primary color), and the cards take the room.
       -->
       <h1 class="sr-only">
-        Préférences
+        Preferências
       </h1>
 
       <!-- The installed application's own data (on iOS), first, across the columns. -->
@@ -191,17 +191,17 @@
                 name="i-lucide-settings-2"
                 class="size-5 shrink-0 text-muted"
               />
-              Général
+              Geral
             </h2>
           </template>
           <SettingsRow
-            label="Thème"
+            label="Tema"
             :synced="synced('theme')"
           >
             <URadioGroup
               v-model="colorMode.preference"
               :items="themeItems"
-              :legend="syncedLabel('Thème', 'theme')"
+              :legend="syncedLabel('Tema', 'theme')"
               variant="table"
               size="xs"
               orientation="horizontal"
@@ -210,8 +210,8 @@
             />
           </SettingsRow>
           <SettingsRow
-            label="Grec translittéré"
-            description="Le grec en caractères latins, pour les non-hellénistes."
+            label="Grego transliterado"
+            description="Exibe o grego em caracteres latinos."
             :synced="synced('transliterateGreek')"
             :control="transliterateId"
             inline
@@ -219,7 +219,7 @@
             <USwitch
               :id="transliterateId"
               v-model="transliterateGreek"
-              :aria-label="syncedLabel('Grec translittéré', 'transliterateGreek')"
+              :aria-label="syncedLabel('Grego transliterado', 'transliterateGreek')"
             />
           </SettingsRow>
         </UCard>
@@ -239,12 +239,12 @@
                 name="i-lucide-search"
                 class="size-5 shrink-0 text-muted"
               />
-              Recherche
+              Busca
             </h2>
           </template>
           <SettingsRow
-            label="Formes fléchies"
-            description="Chercher aussi les formes déclinées ou conjuguées."
+            label="Formas flexionadas"
+            description="Buscar também formas declinadas ou conjugadas."
             :synced="synced('inflectedForms')"
             :control="inflectedFormsId"
             inline
@@ -252,12 +252,12 @@
             <USwitch
               :id="inflectedFormsId"
               v-model="inflectedForms"
-              :aria-label="syncedLabel('Formes fléchies', 'inflectedForms')"
+              :aria-label="syncedLabel('Formas flexionadas', 'inflectedForms')"
             />
           </SettingsRow>
           <SettingsRow
-            label="Saisie"
-            description="Par défaut, suit l'affichage du grec."
+            label="Entrada de texto"
+            description="Por padrão, acompanha o modo de exibição do grego."
             :synced="synced('inputMode')"
           >
             <!--
@@ -269,17 +269,17 @@
             -->
             <template #label-trailing>
               <UModal
-                title="Table de correspondance"
+                title="Tabela de correspondência"
                 :ui="{ body: 'sm:p-6' }"
               >
-                <UTooltip text="Table de correspondance">
+                <UTooltip text="Tabela de correspondência">
                   <UButton
                     icon="i-lucide-table"
                     color="neutral"
                     variant="ghost"
                     size="xs"
                     class="-my-1 text-muted hover:text-highlighted"
-                    aria-label="Table de correspondance"
+                    aria-label="Tabela de correspondência"
                   />
                 </UTooltip>
                 <template #body>
@@ -290,7 +290,7 @@
             <URadioGroup
               v-model="inputMode"
               :items="inputModeItems"
-              :legend="syncedLabel('Mode de saisie', 'inputMode')"
+              :legend="syncedLabel('Modo de entrada', 'inputMode')"
               variant="table"
               size="xs"
               orientation="horizontal"
@@ -317,37 +317,37 @@
                 name="i-lucide-book-open"
                 class="size-5 shrink-0 text-muted"
               />
-              Lecture
+              Leitura
             </h2>
           </template>
           <!-- The preview follows the settings below. -->
           <!-- Not set again at the hydration (cf. `RawHtml`). -->
           <RawHtml
             class="definition py-3 font-serif"
-            aria-label="Aperçu"
+            aria-label="Pré-visualização"
             role="figure"
             :html="greek.html(preview)"
           />
           <SettingsRow
-            label="Police"
+            label="Fonte tipográfica"
             :synced="synced('readingFont')"
           >
             <USelect
               v-model="readingFont"
               :items="readingFontItems"
-              :aria-label="syncedLabel('Police', 'readingFont')"
+              :aria-label="syncedLabel('Fonte tipográfica', 'readingFont')"
               class="w-48"
             />
           </SettingsRow>
           <SettingsRow
-            label="Taille du texte"
+            label="Tamanho do texto"
             :synced="synced('readingSize')"
           >
             <!-- A letter at each size, rather than words (too wide on mobile). -->
             <URadioGroup
               v-model="readingSize"
               :items="readingSizeItems"
-              :legend="syncedLabel('Taille du texte', 'readingSize')"
+              :legend="syncedLabel('Tamanho do texto', 'readingSize')"
               variant="table"
               size="xs"
               orientation="horizontal"
@@ -365,13 +365,13 @@
             </URadioGroup>
           </SettingsRow>
           <SettingsRow
-            label="Graisse du texte"
+            label="Peso da fonte"
             :synced="synced('readingWeight')"
           >
             <URadioGroup
               v-model="readingWeight"
               :items="readingWeightItems"
-              :legend="syncedLabel('Graisse du texte', 'readingWeight')"
+              :legend="syncedLabel('Peso da fonte', 'readingWeight')"
               variant="table"
               size="xs"
               orientation="horizontal"
@@ -396,18 +396,18 @@
                 name="i-lucide-bookmark"
                 class="size-5 shrink-0 text-muted"
               />
-              Signets
+              Favoritos
             </h2>
           </template>
           <SettingsRow
-            label="Affichage des entrées"
-            description="Leur extrait, ou leur vedette."
+            label="Exibição dos verbetes"
+            description="Exibir trecho do verbete ou apenas o lema."
             :synced="synced('bookmarksDisplay')"
           >
             <URadioGroup
               v-model="bookmarksDisplay"
               :items="bookmarksDisplayItems"
-              :legend="syncedLabel('Affichage des entrées', 'bookmarksDisplay')"
+              :legend="syncedLabel('Exibição dos verbetes', 'bookmarksDisplay')"
               variant="table"
               size="xs"
               orientation="horizontal"
@@ -416,14 +416,14 @@
             />
           </SettingsRow>
           <SettingsRow
-            label="Tri des étiquettes"
-            description="Les étiquettes épinglées restent en tête."
+            label="Ordenação das etiquetas"
+            description="As etiquetas fixadas permanecem no topo."
             :synced="synced('tagSort')"
           >
             <USelect
               v-model="tagSort"
               :items="tagSortItems"
-              :aria-label="syncedLabel('Tri des étiquettes', 'tagSort')"
+              :aria-label="syncedLabel('Ordenação das etiquetas', 'tagSort')"
               class="w-48"
             />
           </SettingsRow>
@@ -438,14 +438,14 @@
         -->
         <UModal
           v-model:open="isResetConfirmationOpen"
-          title="Rétablir les réglages par défaut&#8239;?"
+          title="Restaurar configurações padrão?"
           :description="syncStore.syncedPreferences.length
-            ? 'Le thème, la lecture, la recherche et les signets retrouveront leurs réglages par défaut, aussi sur vos autres appareils pour les préférences synchronisées. La synchronisation reste telle quelle.'
-            : 'Le thème, la lecture, la recherche et les signets retrouveront leurs réglages par défaut. La synchronisation reste telle quelle.'"
+            ? 'O tema, a leitura, a busca e os favoritos voltarão às configurações padrão, inclusive nos outros dispositivos sincronizados. A sincronização permanece ativa.'
+            : 'O tema, a leitura, a busca e os favoritos voltarão às configurações padrão. A sincronização permanece ativa.'"
           :ui="{ footer: 'justify-between' }"
         >
           <UButton
-            label="Rétablir les réglages par défaut"
+            label="Restaurar configurações padrão"
             icon="i-lucide-rotate-ccw"
             color="neutral"
             variant="ghost"
@@ -454,13 +454,13 @@
 
           <template #footer>
             <UButton
-              label="Annuler"
+              label="Cancelar"
               color="neutral"
               variant="outline"
               @click="isResetConfirmationOpen = false"
             />
             <UButton
-              label="Rétablir"
+              label="Restaurar"
               color="error"
               @click="reset"
             />

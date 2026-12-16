@@ -61,7 +61,7 @@ export function searchResultGroups(entries: readonly ResultEntry[]): SearchResul
   const exact = entries.filter(entry => entry.isExact);
   const others = entries.filter(entry => !entry.isExact);
   return [
-    { key: "exact", label: "Correspondances exactes", items: exact.flatMap(items) },
-    { key: "others", label: exact.length ? "Autres entrées" : "Entrées", items: others.flatMap(items) },
+    { key: "exact", label: "Correspondencias exatas", items: exact.flatMap(items) },
+    { key: "others", label: exact.length ? "Outras entrées" : "Entradas", items: others.flatMap(items) },
   ].filter(group => group.items.length);
 }

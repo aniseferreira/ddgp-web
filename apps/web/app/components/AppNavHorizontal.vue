@@ -148,13 +148,13 @@
                     data-slot="linkLabel"
                     class="truncate overflow-visible"
                   >
-                    <span class="inline-flex items-center gap-2">
+                    <span class="inline-flex items-center gap-2.5">
                       <img
-                        src="/favicon/favicon-96x96.png"
+                        src="/images/ddgp-logo.png"
                         alt=""
-                        class="h-7 w-auto rounded-sm"
+                        class="h-8 w-auto rounded-md md:h-9"
                       >
-                      <span class="font-sans text-lg font-extrabold tracking-tight text-primary">DDGP</span>
+                      <span class="font-serif text-xl font-bold tracking-tight text-primary md:text-2xl">DDGP</span>
                     </span>
                   </span>
                 </a>
