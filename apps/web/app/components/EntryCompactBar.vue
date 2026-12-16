@@ -103,7 +103,7 @@
         <button
           ref="outlineTrigger"
           type="button"
-          aria-label="Sommaire de l'entrée"
+          aria-label="Sumário da entrada"
           class="flex h-7 min-w-0 grow items-center justify-center gap-1 rounded-md px-1.5 transition-colors hover:bg-(--app-nav-hover) focus-visible:outline-2 focus-visible:outline-(--ui-border-inverted) aria-expanded:bg-(--app-nav-active)"
         >
           <EntryCompactPath

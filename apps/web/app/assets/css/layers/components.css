@@ -404,10 +404,13 @@
   /* Seções do dicionário (♦ ativa, ♦ média, ♦ passiva) */
   .definition .ddgp-sec {
     display: block;
-    font-weight: 600;
     margin-top: 0.8em;
     margin-bottom: 0.3em;
-    font-size: 1.05em;
+  }
+
+  .definition .ddgp-sec::first-letter,
+  .definition .ddgp-diamond {
+    font-weight: 700;
     color: var(--ui-primary);
   }
 

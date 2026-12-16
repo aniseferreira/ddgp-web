@@ -406,7 +406,7 @@
             aria-hidden="true"
             class="mb-2 px-2.5 text-xs font-semibold uppercase tracking-wide text-muted"
           >
-            Sommaire
+            Sumário
           </p>
           <div class="min-h-0 overflow-y-auto">
             <EntryOutline

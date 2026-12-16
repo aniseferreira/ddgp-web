@@ -155,7 +155,7 @@
 -->
 <template>
   <nav
-    aria-label="Sommaire de l'entrée"
+    aria-label="Sumário da entrada"
     data-outline
   >
     <ul
