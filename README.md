@@ -1,7 +1,7 @@
 ---
-title: DDGP - Dicionário Digital Grego-Português
+title: DDGP - Dicionário Digital Grego-Português-2026 web v.3.2
 emoji: 🏛️
-colorFrom: blue
+colorFrom: yellow
 colorTo: indigo
 sdk: docker
 app_port: 7860
@@ -10,4 +10,4 @@ pinned: false
 
 # DDGP — Dicionário Digital Grego-Português (UNESP)
 
-Plataforma de consulta do Dicionário Digital Grego-Português.
+**Acesso direto à aplicação (tela cheia):** [https://anisef-ddgp-web26.hf.space/](https://anisef-ddgp-web26.hf.space/)
