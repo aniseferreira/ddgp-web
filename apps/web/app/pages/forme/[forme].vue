@@ -31,7 +31,7 @@
   if (error.value) {
     throw createError({
       status: error.value.status ?? 500,
-      message: "Les entrées n'ont pas pu être chargées.",
+      message: "Não foi possível carregar as entradas.",
     });
   }
 
@@ -83,7 +83,7 @@
   const sections = computed(() => entries.value
     .flatMap(entry => entry.children?.length ? entry.children : [entry])
     .map((entry, index) => ({ id: `entree-${index + 1}`, entry, name: greek.text(citedLemma(entry)) })));
-  const countLabel = computed(() => `${sections.value.length} ${sections.value.length > 1 ? "entrées" : "entrée"}`);
+  const countLabel = computed(() => `${sections.value.length} ${sections.value.length > 1 ? "entradas" : "entrada"}`);
 
   const measured = ref<Record<string, boolean>>({});
   const clipped = (id: string, entry: (typeof entries.value)[number]): boolean => measured.value[id] ?? guessClipped(entry);
@@ -157,7 +157,7 @@
         -->
         <nav
           v-if="sections.length > 1"
-          aria-label="Accès rapide aux entrées"
+          aria-label="Acesso rápido às entradas"
           class="mt-6 hidden xl:block"
         >
           <ul class="space-y-1">
@@ -188,7 +188,7 @@
     <BookmarksToc
       v-if="sections.length > 1"
       :groups="toc"
-      label="Accès rapide aux entrées"
+      label="Acesso rápido às entradas"
       class="mb-6 xl:hidden"
     />
 
@@ -217,7 +217,7 @@
         -->
         <NuxtLink
           :to="entryRoute(entry.uri)"
-          :aria-label="`Ouvrir l'entrée ${name}`"
+          :aria-label="`Abrir a entrada ${name}`"
           class="group block rounded-lg bg-default ring ring-default transition-shadow hover:shadow-md hover:ring-accented focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           <div

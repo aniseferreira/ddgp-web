@@ -408,7 +408,7 @@ export const useBookmarksStore = defineStore("bookmarks", () => {
         });
         for (const { uri, word, excerpt, homonyms } of data.entries) {
           // As for a group of homonyms added on this device (cf. `Idb.buildIdbEntry`).
-          const text = homonyms ? `${word} (v. les ${homonyms} entrées)` : excerpt;
+          const text = homonyms ? `${word} (v. as ${homonyms} entradas)` : excerpt;
           if (text) found.set(uri, text);
         }
         for (const uri of data.missing) unknownUris.add(uri);

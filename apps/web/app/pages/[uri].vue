@@ -19,7 +19,7 @@
   if (error.value) {
     throw createError({
       status: error.value.status ?? 500,
-      message: "L'entrée n'a pas pu être chargée.",
+      message: "Não foi possível carregar a entrada.",
     });
   }
 

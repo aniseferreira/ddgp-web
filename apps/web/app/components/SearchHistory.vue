@@ -152,7 +152,7 @@
           v-if="historyStore.loaded && !links.length"
           class="p-2 text-sm text-muted"
         >
-          Aucune entrée consultée pour l'instant.
+          Nenhuma entrada consultada por enquanto.
         </p>
 
         <!--

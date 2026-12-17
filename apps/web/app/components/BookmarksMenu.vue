@@ -67,7 +67,7 @@
   const skippedText = computed(() => {
     const skipped = pendingImport.value?.skipped;
     if (!skipped) return "";
-    return [skipped.tags ? plural(skipped.tags, "étiquette") : "", skipped.entries ? plural(skipped.entries, "entrée") : ""]
+    return [skipped.tags ? plural(skipped.tags, "étiquette") : "", skipped.entries ? plural(skipped.entries, "entrada") : ""]
       .filter(Boolean)
       .join(" et ");
   });
@@ -137,7 +137,7 @@
     const after = counts();
     const added = [
       after.tags > before.tags ? plural(after.tags - before.tags, "étiquette") : "",
-      after.entries > before.entries ? plural(after.entries - before.entries, "entrée") : "",
+      after.entries > before.entries ? plural(after.entries - before.entries, "entrada") : "",
     ].filter(Boolean);
 
     // Synchronized, the imported bookmarks also go to the other devices.
@@ -241,7 +241,7 @@
       <template #body>
         <p class="text-sm">
           {{ skippedText }} de ce fichier ne {{ skippedPlural ? "tiennent" : "tient" }} pas dans les limites
-          (au plus {{ maxTags }} étiquettes, {{ tagMaxItems }} entrées par étiquette et {{ tagMaxItems }} favoris)&nbsp;:
+          (au plus {{ maxTags }} étiquettes, {{ tagMaxItems }} entradas por etiqueta et {{ tagMaxItems }} favoris)&nbsp;:
           {{ skippedPlural ? "elles ne seront pas importées" : "elle ne sera pas importée" }}. Todos os seus favoritos atuais permanecem salvos.
         </p>
       </template>

@@ -14,7 +14,7 @@ export const NOTICES = {
    */
   bookmarksIntro: "Présentation des signets (ancienne)",
   /** The bookmarks guide's card « Organiser vos entrées » (`signets.vue`). */
-  bookmarksGuide: "Organiser vos entrées",
+  bookmarksGuide: "Organizar suas entradas",
   /** The bookmarks guide's card « Conserver vos signets » (`signets.vue`). */
   bookmarksKeep: "Conserver vos signets",
   /**

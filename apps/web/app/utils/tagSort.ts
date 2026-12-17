@@ -15,7 +15,7 @@ export const isTagSort = (value: unknown): value is TagSort => TAG_SORTS.include
 export const TAG_SORT_LABELS: Record<TagSort, string> = {
   recent: "Par ajout récent",
   name: "Par nom",
-  count: "Par nombre d'entrées",
+  count: "Por número de entradas",
 };
 
 /**

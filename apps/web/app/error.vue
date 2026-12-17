@@ -9,14 +9,14 @@
    * pages), shown as they are; any other (Nuxt's, the server's, in English)
    * gives way to a general one.
    */
-  const OWN_MESSAGES = new Set(["L'entrée n'a pas pu être chargée.", "Les entrées n'ont pas pu être chargées."]);
+  const OWN_MESSAGES = new Set(["Não foi possível carregar a entrada.", "Não foi possível carregar as entradas."]);
 
   const notFound = computed((): boolean => props.error.status === 404);
 
   const title = computed((): string => (notFound.value ? "Page introuvable" : "Une erreur est survenue"));
 
   const description = computed((): string => {
-    if (notFound.value) return "Cette adresse ne mène à aucune entrée du dictionnaire ni à aucune page de l'application.";
+    if (notFound.value) return "Este endereço não leva a nenhuma entrada do dicionário nem a nenhuma página da aplicação.";
     const message = props.error.message;
     return OWN_MESSAGES.has(message) ? message : "La page n'a pas pu être affichée.";
   });

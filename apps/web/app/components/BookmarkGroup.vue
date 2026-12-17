@@ -288,7 +288,7 @@
     const response = await bookmarksStore.removeTag(key);
     if (response.state !== "success") return;
     toastUndo(`Étiquette «\u00a0${name}\u00a0» supprimée`, response.data, count
-      ? `${count === 1 ? "L'entrée qu'elle référençait n'est" : `Les ${count} entrées qu'elle référençait ne sont`} plus étiquetée${count === 1 ? "" : "s"} ainsi.`
+      ? `${count === 1 ? "A entrada que ela referenciava não está" : `As ${count} entradas que ela referenciava não estão`} mais etiquetada${count === 1 ? "" : "s"} assim.`
       : undefined, wasActive ? key : undefined);
   };
 
@@ -518,7 +518,7 @@
   const nearQuota = computed((): boolean => quotaNear(props.entries.length, tagMaxItems));
   const quotaText = computed((): string => (props.entries.length >= tagMaxItems
     ? `Liste pleine\u00a0: ${tagMaxItems} entrées au plus.`
-    : `${props.entries.length} entrées sur ${tagMaxItems} au plus.`));
+    : `${props.entries.length} entradas de no máximo ${tagMaxItems}.`));
 
   const entryList = useTemplateRef<HTMLElement>("entry-list");
   const entryListId = useId();

@@ -156,7 +156,7 @@
 
     <SettingsRow
       label="Signets"
-      description="Étiquettes, entrées et épingles."
+      description="Etiquetas, entradas e itens fixados."
       :control="bookmarksSwitchId"
       inline
     >

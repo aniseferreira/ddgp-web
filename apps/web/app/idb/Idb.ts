@@ -537,7 +537,7 @@ export class Idb {
       excerpt: (() => {
         if (entry.children?.length) {
           // Excerpts start with the word.
-          return `${entry.word} (v. les ${entry.children.length} entrées)`;
+          return `${entry.word} (v. as ${entry.children.length} entradas)`;
         }
         return entry.excerpt;
       })(),

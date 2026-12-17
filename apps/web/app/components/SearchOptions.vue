@@ -149,7 +149,7 @@
             <URadioGroup
               v-model="position"
               :items="positionItems"
-              legend="Position dans l'entrée"
+              legend="Posição na entrada"
               variant="table"
               orientation="horizontal"
               indicator="hidden"

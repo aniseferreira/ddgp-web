@@ -36,7 +36,7 @@
   const nav = useTemplateRef<HTMLElement>("nav");
   const row = useTemplateRef<HTMLElement>("row");
 
-  const entryCount = (count: number): string => (count < 2 ? "entrée" : "entrées");
+  const entryCount = (count: number): string => (count < 2 ? "entrada" : "entradas");
 
   /**
    * Whether the table of contents is stuck under the header: its background
