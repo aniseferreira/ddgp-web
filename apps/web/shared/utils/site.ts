@@ -1,1 +1,1 @@
-export const SITE_URL = "https://anisef-ddgp-web26.hf.space";
+export const SITE_URL = "https://ddgp.classicas-digitais.net";

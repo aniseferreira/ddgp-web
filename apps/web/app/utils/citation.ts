@@ -15,7 +15,7 @@
 export const DATA_VERSION = "2023-02-28";
 
 /** The canonical address of the application (on any host, e.g. the preview). */
-export const CITATION_ORIGIN = "https://bailly.app";
+export const CITATION_ORIGIN = "https://ddgp.classicas-digitais.net";
 
 /** The forms of an entry's reference: a full note, a short note, author-date. */
 export const ENTRY_CITATION_FORMS = ["note", "short", "authorDate"] as const;

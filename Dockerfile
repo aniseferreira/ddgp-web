@@ -16,7 +16,7 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .node-version ./
 COPY packages packages
 COPY apps/web apps/web
 RUN pnpm install --frozen-lockfile --filter "bailly-app..."
-ENV NUXT_PUBLIC_API_HOST=https://anisef-ddgp-web26.hf.space/_api
+ENV NUXT_PUBLIC_API_HOST=https://ddgp.classicas-digitais.net/_api
 RUN pnpm --filter bailly-app run build
 
 # --- 3. Imagem Final Unificada (Porta 7860 para Hugging Face Spaces) ---
@@ -92,7 +92,7 @@ echo "Iniciando API DDGP na porta 3000..."
 (cd /repo/apps/api && PORT=3000 NODE_ENV=production node src/node.ts) &
 
 echo "Iniciando Frontend Nuxt na porta 3001..."
-(cd /repo/apps/web && PORT=3001 NODE_ENV=production NUXT_API_SERVER_HOST=http://127.0.0.1:3000 NUXT_PUBLIC_API_HOST=https://anisef-ddgp-web26.hf.space/_api node .output/server/index.mjs) &
+(cd /repo/apps/web && PORT=3001 NODE_ENV=production NUXT_API_SERVER_HOST=http://127.0.0.1:3000 NUXT_PUBLIC_API_HOST=https://ddgp.classicas-digitais.net/_api node .output/server/index.mjs) &
 
 echo "Iniciando Nginx na porta 7860..."
 exec nginx -g "daemon off;"
