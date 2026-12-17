@@ -23,9 +23,9 @@ export type EntryCitationForm = typeof ENTRY_CITATION_FORMS[number];
 
 export const ENTRY_CITATION_FORM_LABELS: Record<EntryCitationForm, string> = {
   // In a select, as the bibliography's styles (cf. `EntryCitation`).
-  note: "Note complète",
-  short: "Note abrégée",
-  authorDate: "Auteur-date",
+  note: "Nota completa",
+  short: "Nota abreviada",
+  authorDate: "Autor-data",
 };
 
 /** The styles of the work's reference, in a bibliography. */

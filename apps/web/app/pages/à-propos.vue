@@ -8,7 +8,7 @@
 
   useSeoMeta({
     title: "Sobre",
-    description: "Dicionário Digital Grego-Português (DDGP): projeto lexicográfico desenvolvido na FCLAr / UNESP (Araraquara), parte dos Projetos Abertos em Letras Clássicas Digitais.",
+    description: "Dicionário Digital Grego-Português (DDGP): projeto lexicográfico desenvolvido na FCLAr / UNESP (Araraquara), parte dos Projetos Abertos em Letras Clássicas Digitais (2026 v.3.2).",
   });
 
   const searchFocus = useSearchFocus();
@@ -256,7 +256,7 @@
       <section class="flex min-h-[calc(100svh-(6.5rem+1px)-2rem-var(--safe-inset-bottom,env(safe-area-inset-bottom,0px)))] flex-col items-center rounded-xl border-2 border-aegean-700 px-3 pt-[clamp(1rem,3svh,3rem)] pb-[clamp(0.25rem,1svh,1rem)] text-center shadow-[inset_0_0_0_5px_var(--app-page-bg),inset_0_0_0_6px_var(--color-aegean-700)] md:min-h-[calc(100svh-var(--header-height)-4rem-var(--safe-inset-bottom,env(safe-area-inset-bottom,0px)))] md:px-8 dark:border-aegean-700 dark:shadow-[inset_0_0_0_5px_var(--app-page-bg),inset_0_0_0_6px_var(--color-aegean-700)]">
         <div class="my-auto flex w-full flex-col items-center">
           <h1 class="max-w-3xl font-serif text-2xl/[1.3] font-bold text-balance max-[25rem]:text-[1.375rem]/[1.3] md:text-4xl/[1.3] md:[@media(max-height:45rem)]:text-3xl/[1.3]">
-            Dicionário Digital Grego-Português (DDGP)
+            Dicionário Digital Grego-Português (DDGP v.3.2)
           </h1>
           <p class="mt-[clamp(0.5rem,2svh,1.25rem)] max-w-2xl text-base text-pretty text-muted md:text-xl md:[@media(max-height:45rem)]:text-lg">
             Projeto digital aberto desenvolvido na FCLAr / UNESP (Araraquara), em Letras Clássicas Digitais, com créditos em <a href="https://hipatia.fclar.unesp.br" target="_blank" rel="noopener" class="underline hover:text-highlighted">hipatia.fclar.unesp.br</a>. Aqui com navegação do bailly.app cujos créditos estão abaixo.
@@ -499,7 +499,7 @@
                 O Dicionário Digital Grego-Português (DDGP)
               </h3>
               <p class="mt-2 text-muted">
-                Projeto lexicográfico desenvolvido na Faculdade de Ciências e Letras da UNESP
+                Projeto desenvolvido na Faculdade de Ciências e Letras da UNESP
                 (FCLAr, campus de Araraquara), integrante dos Projetos Abertos em Letras Clássicas
                 Digitais, voltado ao acesso livre e gratuito ao léxico do grego antigo em língua
                 portuguesa.
@@ -515,7 +515,7 @@
               <p class="mt-2 text-muted">
                 O acervo tem como base o <strong>DGP</strong> (<em>Dicionário Grego-Português</em>,
                 1.ª e 2.ª edições) e o <strong>Dicionário Digital Grego-Português 3.2</strong>,
-                estruturados para consulta rápida, leitura crítica e pesquisa filológica.
+                (cf. <a href="https://hipatia.fclar.unesp.br" target="_blank" rel="noopener" class="underline hover:text-highlighted">hipatia.fclar.unesp.br</a>)
               </p>
             </div>
           </article>
