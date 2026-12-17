@@ -31,7 +31,7 @@
     }, 0);
 
     toast.add({
-      title: "Signets exportés",
+      title: "Favoritos exportados",
       description: `Fichier «\u00a0${name}\u00a0».`,
       icon: "i-lucide-circle-check",
       color: "success",
@@ -125,7 +125,7 @@
       toast.add({
         title: "Aucun signet importé",
         description: describeLimitExcesses(result.data.excesses, { maxTags, tagMaxItems }, {
-          lead: "Avec ce fichier, vos signets dépasseraient les limites.",
+          lead: "Com este arquivo, seus favoritos ultrapassariam os limites.",
           ending: "Importez-le ensuite.",
         }),
         icon: "i-lucide-circle-alert",
@@ -146,8 +146,8 @@
     const synchronized = added.length && syncStore.syncedBookmarks ? " Ils seront aussi envoyés à vos autres appareils." : "";
 
     toast.add({
-      title: "Signets importés",
-      description: added.length ? `Ajout\u00a0: ${added.join(" et ")}.${synchronized}` : "Tous les signets de ce fichier étaient déjà là.",
+      title: "Favoritos importados",
+      description: added.length ? `Ajout\u00a0: ${added.join(" et ")}.${synchronized}` : "Todos os favoritos deste arquivo já estavam salvos.",
       icon: "i-lucide-circle-check",
       color: "success",
     });
@@ -158,14 +158,14 @@
 
   const items: DropdownMenuItem[] = [
     {
-      label: "Exporter les signets",
-      description: "Un fichier de sauvegarde de tous vos signets.",
+      label: "Exportar favoritos",
+      description: "Um arquivo de backup de todos os seus favoritos.",
       icon: "i-lucide-download",
       onSelect: () => void exportBookmarks(),
     },
     {
-      label: "Importer des signets",
-      description: "Ajoute les signets d'un fichier, sans rien supprimer.",
+      label: "Importar favoritos",
+      description: "Adiciona os favoritos de um arquivo, sem apagar nada.",
       icon: "i-lucide-upload",
       onSelect: () => {
         fileInput.value?.click();
@@ -235,14 +235,14 @@
 
     <UModal
       v-model:open="isImportConfirmOpen"
-      title="Limites des signets"
+      title="Limites dos favoritos"
       :ui="{ footer: 'justify-end flex-wrap' }"
     >
       <template #body>
         <p class="text-sm">
           {{ skippedText }} de ce fichier ne {{ skippedPlural ? "tiennent" : "tient" }} pas dans les limites
           (au plus {{ maxTags }} étiquettes, {{ tagMaxItems }} entrées par étiquette et {{ tagMaxItems }} favoris)&nbsp;:
-          {{ skippedPlural ? "elles ne seront pas importées" : "elle ne sera pas importée" }}. Vos signets actuels restent tous.
+          {{ skippedPlural ? "elles ne seront pas importées" : "elle ne sera pas importée" }}. Todos os seus favoritos atuais permanecem salvos.
         </p>
       </template>
       <template #footer>

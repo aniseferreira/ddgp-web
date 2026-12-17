@@ -37,8 +37,8 @@
   const conflict = computed((): string | undefined => {
     const name = comparableTagName(newTagName.value.trim());
     if (!name) return undefined;
-    if (tags.value.length >= maxTags) return `Vous avez atteint le nombre maximal d'étiquettes (${maxTags}).`;
-    if (name === "favoris") return "Ce nom est réservé à la liste des favoris.";
+    if (tags.value.length >= maxTags) return `Você atingiu o número máximo de etiquetas (${maxTags}).`;
+    if (name === "favoris") return "Este nome é reservado para a lista de favoritos.";
     const homonym = tags.value.find(tag => comparableTagName(tag.name) === name);
     return homonym && `L'étiquette «\u00a0${homonym.name}\u00a0» existe déjà.`;
   });
@@ -110,8 +110,8 @@
         size="xl"
         variant="soft"
         :color="error ? 'error' : 'neutral'"
-        placeholder="Nouvelle étiquette"
-        aria-label="Intitulé de la nouvelle étiquette"
+        placeholder="Nova etiqueta"
+        aria-label="Nome da nova etiqueta"
         autocomplete="off"
         :aria-describedby="`${errorId} ${hintId}`"
         :aria-invalid="!!error"
@@ -134,7 +134,7 @@
           -->
           <TagColorPicker
             v-model="newTagColor"
-            label="Couleur de la nouvelle étiquette"
+            label="Cor da nova etiqueta"
           >
             <template #trigger="{ icon, attrs }">
               <UButton
@@ -177,7 +177,7 @@
             v-else
             type="button"
             tabindex="-1"
-            aria-label="Ajouter l'étiquette"
+            aria-label="Adicionar etiqueta"
             class="flex cursor-pointer rounded-md transition-opacity disabled:cursor-default"
             :class="newTagName.length ? 'opacity-100' : 'opacity-50'"
             :disabled="!newTagName.length"
@@ -199,7 +199,7 @@
           <span
             :id="hintId"
             class="sr-only"
-          >Entrée pour ajouter{{ initialized && showsQuota ? ` (${tags.length} étiquette${tags.length > 1 ? "s" : ""} sur ${maxTags} au plus)` : "" }}</span>
+          >Enter para adicionar{{ initialized && showsQuota ? ` (${tags.length} etiqueta${tags.length > 1 ? "s" : ""} de no máximo ${maxTags})` : "" }}</span>
           <span
             :id="errorId"
             role="status"

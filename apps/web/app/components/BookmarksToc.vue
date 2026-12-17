@@ -28,7 +28,7 @@
     /** Whether a card reached is pointed out (cf. `highlightCard`: in its tag's color, or `--card-highlight`). */
     highlight?: boolean;
   }>(), {
-    label: "Sommaire des signets",
+    label: "Sumário dos favoritos",
     highlight: true,
   });
 
@@ -242,7 +242,7 @@
         <NuxtLink
           :to="{ query: route.query, hash: `#${group.id}` }"
           :data-group="group.key"
-          :aria-label="group.count === undefined ? undefined : `${group.name}, ${group.count} ${entryCount(group.count)}${group.active && group.key !== 'favorites' ? ', étiquette active' : ''}`"
+          :aria-label="group.count === undefined ? undefined : `${group.name}, ${group.count} ${entryCount(group.count)}${group.active && group.key !== 'favorites' ? ', etiqueta ativa' : ''}`"
           :aria-current="group.key === current ? 'location' : undefined"
           class="relative flex h-8 items-center gap-1.5 rounded-full pe-3 text-sm ring-inset transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tag-400"
           :class="[!group.color

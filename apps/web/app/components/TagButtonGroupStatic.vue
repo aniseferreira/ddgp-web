@@ -19,7 +19,7 @@
     <button
       type="button"
       data-slot="base"
-      aria-label="Toutes les étiquettes"
+      aria-label="Todas as etiquetas"
       :class="[BUTTON, 'data-[state=open]:bg-(--app-button-active)']"
     >
       <UIcon

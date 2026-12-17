@@ -46,7 +46,7 @@
   >
     <!-- Named by a tooltip too (cf. `useTriggerTooltip`). -->
     <UTooltip
-      text="Citer"
+      text="Citar"
       :open="tooltipOpen"
       ignore-non-keyboard-focus
       @update:open="setTooltipOpen"
@@ -55,7 +55,7 @@
         ref="button"
         v-bind="tooltipListeners"
         icon="i-lucide-quote"
-        aria-label="Citer"
+        aria-label="Citar"
         aria-haspopup="dialog"
         :aria-expanded="open"
         color="neutral"
@@ -67,7 +67,7 @@
     <UModal
       v-if="mounted"
       v-model:open="open"
-      title="Citer"
+      title="Citar"
       :content="{ onCloseAutoFocus: focusButton }"
       :ui="{ content: 'sm:max-w-lg' }"
     >
@@ -81,7 +81,7 @@
             name="i-lucide-quote"
             class="size-5 shrink-0 text-muted"
           />
-          Citer
+          Citar
         </span>
       </template>
       <template #body>

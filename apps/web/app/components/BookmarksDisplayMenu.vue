@@ -25,7 +25,7 @@
       })),
     ],
     [
-      { type: "label", label: "Tri des étiquettes" },
+      { type: "label", label: "Ordenação das etiquetas" },
       ...TAG_SORTS.map(value => ({
         type: "checkbox" as const,
         label: TAG_SORT_LABELS[value],

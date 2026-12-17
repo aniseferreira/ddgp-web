@@ -122,7 +122,7 @@
   const nameConflict = computed((): string | undefined => {
     const name = comparableTagName(tagName.value.trim());
     if (!name) return undefined;
-    if (name === "favoris") return "Ce nom est réservé à la liste des favoris.";
+    if (name === "favoris") return "Este nome é reservado para a lista de favoritos.";
     const homonym = bookmarksStore.tags.find(tag => tag.key !== props.tag.key && comparableTagName(tag.name) === name);
     return homonym && `L'étiquette «\u00a0${homonym.name}\u00a0» existe déjà.`;
   });
@@ -139,7 +139,7 @@
    * field, which keeps the focus and the name; otherwise, it is left.
    */
   const onSaveName = async (input: HTMLInputElement): Promise<void> => {
-    if (!tagName.value.trim()) nameFailure.value = "Une étiquette doit être nommée.";
+    if (!tagName.value.trim()) nameFailure.value = "Uma etiqueta precisa ter um nome.";
     if (nameError.value) return;
     if (tagName.value === props.tag.name) {
       input.blur();
@@ -651,7 +651,7 @@
                   <TagColorPicker
                     v-model:open="isTagColorPopoverOpen"
                     :model-value="IdbTags.isColorKey(tagColor) ? tagColor : undefined"
-                    label="Couleur de l'étiquette"
+                    label="Cor da etiqueta"
                     @update:model-value="onPickColor"
                   >
                     <template #trigger="{ icon: triggerIcon, attrs }">
@@ -673,7 +673,7 @@
                     ref="tag-name-input"
                     v-model="tagName"
                     type="text"
-                    aria-label="Intitulé de l'étiquette"
+                    aria-label="Nome da etiqueta"
                     autocomplete="off"
                     :aria-describedby="nameErrorId"
                     :aria-invalid="!!nameError"
@@ -761,7 +761,7 @@
           </UTooltip>
           <UTooltip
             v-if="editableEditMode"
-            text="Supprimer l'étiquette"
+            text="Excluir etiqueta"
           >
             <UButton
               icon="i-lucide-trash-2"
@@ -831,7 +831,7 @@
                 v-model="tagDescription"
                 rows="1"
                 :maxlength="IdbTags.descriptionMaxLength"
-                aria-label="Description de l'étiquette"
+                aria-label="Descrição da etiqueta"
                 :aria-describedby="`${descriptionErrorId} ${descriptionHintId}`"
                 :aria-invalid="!!descriptionFailure"
                 placeholder="Description"

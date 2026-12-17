@@ -142,7 +142,7 @@
     "positionStrategy": "absolute",
     "collisionBoundary": pageScroller.value,
     "collisionPadding": padding.value,
-    "aria-label": "Toutes les étiquettes",
+    "aria-label": "Todas as etiquetas",
     "onOpenAutoFocus": focusOnOpen,
     "onCloseAutoFocus": restoreFocus,
   }) as PopoverProps["content"]);
@@ -484,7 +484,7 @@
         the tooltip sets `data-state` too, to its own state.
       -->
       <UTooltip
-        text="Toutes les étiquettes"
+        text="Todas as etiquetas"
         :open="panelTooltipOpen"
         ignore-non-keyboard-focus
         @update:open="setPanelTooltipOpen"
@@ -496,7 +496,7 @@
           color="neutral"
           variant="ghost"
           :class="[TOOLBAR_HOVER, 'aria-expanded:bg-(--app-button-active)']"
-          aria-label="Toutes les étiquettes"
+          aria-label="Todas as etiquetas"
           @pointerdown="onTriggerPointerDown"
           @keydown="onTriggerKeydown"
         />
@@ -510,7 +510,7 @@
           @focusin="onPanelFocusIn"
         >
           <h2 class="shrink-0 px-2 pt-1.5 pb-1 text-xs uppercase tracking-wide text-muted">
-            Étiquettes
+            Etiquetas
           </h2>
 
           <!--
@@ -542,7 +542,7 @@
             by="key"
             highlight-on-hover
             :input="filterable && filterInput"
-            placeholder="Filtrer les étiquettes"
+            placeholder="Filtrar etiquetas"
             :autofocus="false"
             :fuse="fuseOptions"
             :ui="{
@@ -581,14 +581,14 @@
               >, active</span>
             </template>
             <template #empty>
-              Aucune étiquette ne correspond.
+              Nenhuma etiqueta corresponde.
             </template>
           </LazyUCommandPalette>
           <p
             v-else
             class="px-2 py-1.5 text-sm text-muted"
           >
-            Aucune étiquette pour l'instant.
+            Nenhuma etiqueta por enquanto.
           </p>
 
           <!--
@@ -606,7 +606,7 @@
                 name="i-lucide-bookmark"
                 class="size-5 shrink-0"
               />
-              Gérer les étiquettes
+              Gerenciar etiquetas
             </NuxtLink>
           </footer>
         </div>
@@ -631,7 +631,7 @@
       -->
       <template #anchor>
         <UTooltip
-          :text="starred ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+          :text="starred ? 'Remover dos favoritos' : 'Adicionar aos favoritos'"
           :disabled="starIntroOpen"
           ignore-non-keyboard-focus
         >
@@ -660,10 +660,10 @@
             :id="starIntroTitle"
             class="font-medium text-highlighted"
           >
-            Entrée ajoutée aux favoris
+            Verbete adicionado aos favoritos
           </p>
           <p class="mt-1 text-muted">
-            Retrouvez-la dans vos signets, où vous pourrez aussi définir des étiquettes personnalisées.
+            Encontre-o nos seus favoritos, onde você também poderá definir etiquetas personalizadas.
           </p>
           <!-- As a dialog's buttons: the dismissal on the left, the action on the right. -->
           <div class="mt-3 flex justify-between gap-2">
@@ -675,7 +675,7 @@
               @click="readStarIntro"
             />
             <UButton
-              label="Voir les signets"
+              label="Ver favoritos"
               icon="i-lucide-bookmark"
               to="/signets"
               size="sm"
