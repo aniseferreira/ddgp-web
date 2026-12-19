@@ -183,6 +183,7 @@
       description: "Projetos Abertos em Letras Clássicas Digitais — FCLAr / UNESP (Araraquara)",
       authors: "Equipe de Língua e Literatura Grega — FCLAr / UNESP",
       note: "Corpus lexicográfico: DGP (1.ª e 2.ª ed.) e DDGP 3.2",
+      licence: "CC BY-NC-ND 4.0",
     },
     {
       title: "Aplicação base Bailly (bailly.app)",
@@ -534,13 +535,15 @@
                 A plataforma web livre
               </h3>
               <p class="mt-2 text-muted">
-                Baseada no software livre bailly.app, esta interface torna o léxico
-                acessível em qualquer dispositivo, com busca instantânea, análise de formas
-                flexionadas, favoritos sincronizados e ajustes tipográficos de leitura.
+                Baseada no software livre bailly.app, disponível graças à equipe 
+                [https://github.com/defense-humanites/bailly.app](https://github.com/defense-humanites/bailly.app) 
+                esta interface torna o léxico acessível em qualquer dispositivo, com busca instantânea, 
+                análise de formas flexionadas, favoritos sincronizados e ajustes tipográficos de leitura. 
+                Nossos agradecimentos à equipe https://github.com/defense-humanites/bailly.app
               </p>
               <div class="mt-4 flex flex-wrap gap-2 *:max-w-full max-md:justify-center">
                 <UButton
-                  to="mailto:contact@bailly.app"
+                  to="mailto:anise.ferreira@fclar.unesp.br"
                   color="neutral"
                   variant="outline"
                   icon="i-lucide-message-circle"
@@ -721,16 +724,16 @@
               </UModal>
             </p>
             <p
-              v-if="credit.licence"
-              class="text-muted"
-            >
-              {{ credit.licence }}
-            </p>
-            <p
               v-if="credit.note"
               class="text-muted"
             >
               {{ credit.note }}
+            </p>
+            <p
+              v-if="credit.licence"
+              class="text-muted"
+            >
+              {{ credit.licence }}
             </p>
             <p
               v-if="credit.links"
