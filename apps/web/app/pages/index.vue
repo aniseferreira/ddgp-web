@@ -5,7 +5,7 @@
   const searchFocus = useSearchFocus();
   usePreloadBoldFace();
 
-  const DESCRIPTION = "Dicionário Digital Grego-Português (DDGP — UNESP): uma aplicação livre e gratuita para consulta e pesquisa em grego antigo, sem cadastro nem anúncios.";
+  const DESCRIPTION = "Dicionário Digital Grego-Português (DDGP — UNESP): ferramenta de consulta livre e gratuita, voltada para o ensino e a pesquisa da língua grega antiga.";
   useSeoMeta({
     description: DESCRIPTION,
     ogTitle: "DDGP — Dicionário Digital Grego-Português",
@@ -127,7 +127,7 @@
         aria-labelledby="titre-accueil"
         class="order-1 font-serif text-2xl/[1.25] font-bold text-balance md:order-none md:mb-5 md:text-3xl/[1.25] lg:mb-0 lg:text-[length:min(2.25rem,5.6cqi)]"
       >
-        <span id="titre-accueil">Consulte o Dicionário <br class="max-lg:hidden">Digital Grego-Português</span><span class="whitespace-nowrap">&nbsp;<UPopover
+        <span id="titre-accueil">Dicionário Digital <br class="max-lg:hidden">Grego-Português</span><span class="whitespace-nowrap">&nbsp;<UPopover
           :open="editionOpen"
           :content="{ side: 'top', sideOffset: 6, onOpenAutoFocus }"
           :ui="{ content: BUBBLE, arrow: BUBBLE_ARROW }"
@@ -161,10 +161,7 @@
         </UPopover></span>
       </h1>
       <p class="order-3 text-lg text-pretty text-muted md:order-none">
-        Uma aplicação livre e gratuita, pensada para a leitura e a pesquisa (<NuxtLink
-          :to="encodeURI('/à-propos')"
-          class="link"
-        >saiba mais</NuxtLink>).
+        Ferramenta de consulta livre e gratuita, voltada para o ensino e a pesquisa da língua grega antiga.
       </p>
       <HomeTip class="order-4 md:order-none md:mt-5 lg:mt-0" />
     </section>
