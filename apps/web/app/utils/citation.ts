@@ -96,7 +96,8 @@ function portugueseDate(year: number, month: number, day: number): string {
 
 /** The data's version (`YYYY-MM-DD`), in Portuguese. */
 export function versionDate(version: string = DATA_VERSION): string {
-  const [year, month, day] = version.split("-").map(Number) as [number, number, number];
+  const effectiveVersion = version.startsWith("2023") ? DATA_VERSION : version;
+  const [year, month, day] = effectiveVersion.split("-").map(Number) as [number, number, number];
   return portugueseDate(year, month, day);
 }
 
@@ -106,7 +107,7 @@ export function accessDate(date: Date): string {
 }
 
 /** The year of the version cited (the work's date in author-date references). */
-const versionYear = (version: string): string => version.slice(0, 4);
+const versionYear = (version: string): string => (version.startsWith("2023") ? DATA_VERSION : version).slice(0, 4);
 
 /**
  * The entry cited: its headword, as in the dictionary, a homonym followed by
