@@ -139,7 +139,7 @@ export function entryCitation(form: EntryCitationForm, entry: CitedEntry, style:
   switch (form) {
     case "note":
       return render([
-        "Ferreira, A. (ed.), ",
+        "— ",
         { italic: "Dicionário Digital Grego-Português DDGP" },
         `, v.3.2 (${year}), ${sv} «${NBSP}${lemma}${NBSP}», `,
         `${entryUrl(entry)} (consultado em ${accessDate(accessed)}).`,
