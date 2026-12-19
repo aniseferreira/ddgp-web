@@ -119,7 +119,7 @@
       tooltip too (cf. `useTriggerTooltip`).
     -->
     <UTooltip
-      text="Entrées consultées récemment"
+      text="Consultas recentes"
       :open="tooltipOpen"
       ignore-non-keyboard-focus
       @update:open="setTooltipOpen"
@@ -132,7 +132,7 @@
         size="lg"
         icon="i-lucide-history"
         class="relative w-12 shrink-0 justify-center before:absolute before:inset-y-px before:start-0 before:w-px before:bg-(--ui-border) hover:bg-(--search-hover) active:bg-(--search-active) aria-expanded:bg-(--search-active) group-has-[input:focus-visible]/search:ring-primary"
-        aria-label="Entrées consultées récemment"
+        aria-label="Consultas recentes"
       />
     </UTooltip>
 
@@ -145,7 +145,7 @@
           id="search-history-title"
           class="p-2 text-xs font-semibold uppercase tracking-wide text-muted"
         >
-          Consultées récemment
+          Consultas recentes
         </h2>
 
         <p

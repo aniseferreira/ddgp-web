@@ -74,8 +74,8 @@
     readingFont: { label: "Police" },
     readingSize: { label: "Taille du texte" },
     readingWeight: { label: "Graisse du texte" },
-    inflectedForms: { label: "Formes fléchies" },
-    inputMode: { label: "Saisie", description: "Beta code ou translittération\u00a0: selon le clavier de chaque appareil." },
+    inflectedForms: { label: "Formas flexionadas" },
+    inputMode: { label: "Entrada", description: "Beta code ou transliteração: conforme o teclado de cada dispositivo." },
     bookmarksDisplay: { label: "Affichage des signets", description: "Extraits ou vedettes\u00a0: selon l'écran de chaque appareil." },
     tagSort: { label: "Tri des étiquettes" },
   };

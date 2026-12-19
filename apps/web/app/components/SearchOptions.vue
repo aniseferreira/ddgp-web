@@ -16,7 +16,7 @@
    * id may differ between the server and the client (then the reference is
    * broken, and the dialog would have no name).
    */
-  const popoverContent = { "align": "end", "collisionPadding": 12, "aria-label": "Options de recherche" } as PopoverProps["content"];
+  const popoverContent = { "align": "end", "collisionPadding": 12, "aria-label": "Opções de busca" } as PopoverProps["content"];
 
   /**
    * The panel, opened from elsewhere too (e.g. the news): its button focused
@@ -39,10 +39,10 @@
   const lemmatizable = computed((): boolean => isLemmatizable(position.value, props.wildcards));
 
   const positionItems: RadioGroupItem[] = [
-    { label: "Début", value: "start" },
-    { label: "Contient", value: "contains" },
-    { label: "Fin", value: "end" },
-    { label: "Exact", value: "exact" },
+    { label: "Início", value: "start" },
+    { label: "Contém", value: "contains" },
+    { label: "Fim", value: "end" },
+    { label: "Exata", value: "exact" },
   ];
 
   /**
@@ -50,12 +50,12 @@
    * wildcards: the switch is then disabled.
    */
   const inflectedFormsLabel = computed((): string =>
-    lemmatizable.value ? "Formes fléchies" : "Formes fléchies (sans objet)",
+    lemmatizable.value ? "Formas flexionadas" : "Formas flexionadas (não aplicável)",
   );
 
   const inputModeItems: RadioGroupItem[] = [
     { label: "Beta code", value: InputMode.BetaCode },
-    { label: "Translittération", value: InputMode.Transliteration },
+    { label: "Transliteração", value: InputMode.Transliteration },
   ];
 
   /**
@@ -87,7 +87,7 @@
       Named by a tooltip too (cf. `useTriggerTooltip`).
     -->
     <UTooltip
-      text="Options de recherche"
+      text="Opções de busca"
       :open="tooltipOpen"
       ignore-non-keyboard-focus
       @update:open="setTooltipOpen"
@@ -100,7 +100,7 @@
         variant="outline"
         size="lg"
         class="relative w-12 shrink-0 [--card-highlight:var(--ui-primary)] justify-center before:absolute before:inset-y-px before:start-0 before:w-px before:bg-(--ui-border) hover:bg-(--search-hover) active:bg-(--search-active) aria-expanded:bg-(--search-active) group-has-[input:focus-visible]/search:ring-primary"
-        aria-label="Options de recherche"
+        aria-label="Opções de busca"
       >
         <UChip
           :show="!isDefault"
@@ -128,10 +128,10 @@
         @vue:unmounted="onGone"
       >
         <div class="flex h-5 items-center justify-between">
-          <span class="text-xs font-semibold uppercase tracking-wide text-muted">Options</span>
+          <span class="text-xs font-semibold uppercase tracking-wide text-muted">Opções</span>
           <UButton
             v-if="!isDefault"
-            label="Réinitialiser"
+            label="Redefinir"
             color="neutral"
             variant="link"
             size="xs"
@@ -145,7 +145,7 @@
             <span
               class="shrink-0 @2xs:w-24"
               aria-hidden="true"
-            >Position</span>
+            >Posição</span>
             <URadioGroup
               v-model="position"
               :items="positionItems"
@@ -164,18 +164,18 @@
               variant="soft"
               size="sm"
               class="bg-accented"
-            /> une lettre · <UKbd
+            /> uma letra · <UKbd
               value="*"
               variant="soft"
               size="sm"
               class="bg-accented"
-            /> plusieurs
+            /> várias
           </p>
         </div>
 
         <USwitch
           v-model="diacriticSensitive"
-          label="Diacritiques"
+          label="Diacríticos"
           size="sm"
           :ui="switchUi()"
         />
@@ -184,7 +184,7 @@
 
         <!-- The preferences, stored (also in the settings), unlike the options. -->
         <p class="flex h-5 items-center text-xs font-semibold uppercase tracking-wide text-muted">
-          Préférences
+          Preferências
         </p>
 
         <USwitch
@@ -199,11 +199,11 @@
           <span
             class="shrink-0 @2xs:w-24"
             aria-hidden="true"
-          >Saisie</span>
+          >Entrada</span>
           <URadioGroup
             v-model="inputMode"
             :items="inputModeItems"
-            legend="Mode de saisie"
+            legend="Modo de entrada"
             variant="table"
             orientation="horizontal"
             indicator="hidden"
