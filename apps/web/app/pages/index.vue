@@ -161,7 +161,10 @@
         </UPopover></span>
       </h1>
       <p class="order-3 text-lg text-pretty text-muted md:order-none">
-        Ferramenta de consulta livre e gratuita, voltada para o ensino e a pesquisa da língua grega antiga.
+        Ferramenta de consulta livre e gratuita, voltada para o ensino e a pesquisa da língua grega antiga (<NuxtLink
+          :to="encodeURI('/à-propos')"
+          class="link"
+        >saiba mais</NuxtLink>).
       </p>
       <HomeTip class="order-4 md:order-none md:mt-5 lg:mt-0" />
     </section>
