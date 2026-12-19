@@ -34,18 +34,18 @@ export function useAppShell(): void {
      * structured data); without one (the home page), the site's.
      */
     titleTemplate: (title) => {
-      return title ? title : "Bailly.app — Dictionnaire grec-français en ligne";
+      return title ? title : "DDGP — Dicionário Digital Grego-Português";
     },
     meta: [
       {
         name: "description",
         content:
-          "Consultez le dictionnaire grec-français d'Anatole Bailly, dans une application libre et gratuite.",
+          "Consulte o Dicionário Digital Grego-Português (DDGP — UNESP), uma ferramenta livre e gratuita para o ensino e a pesquisa da língua grega antiga.",
       },
-      { property: "og:site_name", content: "Bailly.app" },
+      { property: "og:site_name", content: "DDGP" },
     ],
     htmlAttrs: {
-      "lang": "fr",
+      "lang": "pt-BR",
       "data-reading-font": readingFont,
       "data-reading-size": readingSize,
       "data-reading-weight": readingWeight,
