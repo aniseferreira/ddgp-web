@@ -13,8 +13,8 @@ export type TagSort = typeof TAG_SORTS[number];
 export const isTagSort = (value: unknown): value is TagSort => TAG_SORTS.includes(value as TagSort);
 
 export const TAG_SORT_LABELS: Record<TagSort, string> = {
-  recent: "Par ajout récent",
-  name: "Par nom",
+  recent: "Por adição recente",
+  name: "Por nome",
   count: "Por número de entradas",
 };
 

@@ -116,7 +116,7 @@
         return;
       }
       toast.add({
-        title: scope === "bookmarks" ? "Synchronisation des signets activée" : "Synchronisation des préférences activée",
+        title: scope === "bookmarks" ? "Sincronização dos marcadores ativada" : "Sincronização das preferências ativada",
         icon: "i-lucide-circle-check",
         color: "success",
       });
@@ -128,7 +128,7 @@
   /**
    * The preferences synchronized, e.g. « 4 sur 8 » (once loaded).
    */
-  const preferencesCount = computed(() => (loaded.value ? `${syncedPreferences.value.length} sur ${SYNCABLE_PREFERENCES.length}, marquées` : "Marquées"));
+  const preferencesCount = computed(() => (loaded.value ? `${syncedPreferences.value.length} de ${SYNCABLE_PREFERENCES.length}, marcadas` : "Marcadas"));
 
   // The window, opened from elsewhere too (e.g. the installed application's
   // notice, cf. `InstalledOnIosNotice`).
@@ -150,12 +150,12 @@
           name="i-lucide-cloud"
           class="size-5 shrink-0 text-secondary"
         />
-        Synchronisation
+        Sincronização
       </h2>
     </template>
 
     <SettingsRow
-      label="Signets"
+      label="Marcadores"
       description="Etiquetas, entradas e itens fixados."
       :control="bookmarksSwitchId"
       inline
@@ -165,29 +165,29 @@
         color="secondary"
         :model-value="bookmarksOn"
         :loading="busy === 'bookmarks'"
-        aria-label="Synchroniser les signets"
+        aria-label="Sincronizar marcadores"
         @update:model-value="(value) => toggle('bookmarks', value)"
       />
     </SettingsRow>
     <SettingsRow
-      label="Préférences"
+      label="Preferências"
       :control="preferencesSwitchId"
       inline
     >
       <template #description>
         <template v-if="preferencesOn">
-          {{ preferencesCount }} d'un nuage ·
+          {{ preferencesCount }} com nuvem ·
           <button
             type="button"
             class="link link-secondary font-medium text-default"
             aria-haspopup="dialog"
             @click="openDialog('preferences', 'preferences')"
           >
-            Choisir
+            Escolher
           </button>
         </template>
         <template v-else>
-          Celles de votre choix.
+          Aquelas de sua escolha.
         </template>
       </template>
       <USwitch
@@ -195,7 +195,7 @@
         color="secondary"
         :model-value="preferencesOn"
         :loading="busy === 'preferences'"
-        aria-label="Synchroniser les préférences"
+        aria-label="Sincronizar preferências"
         @update:model-value="(value) => toggle('preferences', value)"
       />
     </SettingsRow>
@@ -217,7 +217,7 @@
         <template v-if="needsAttention">
           <span class="font-medium">{{ error }}</span>
           <template v-if="!errorNeedsAction">
-            <span class="text-muted"> Vos modifications seront envoyées dès que possible.</span>
+            <span class="text-muted"> Suas alterações serão enviadas assim que possível.</span>
           </template>
           <button
             v-else
@@ -226,20 +226,20 @@
             aria-haspopup="dialog"
             @click="openDialog(errorSection ?? mainScope)"
           >
-            Voir
+            Ver
           </button>
         </template>
         <template v-else-if="syncingShown">
-          Synchronisation en cours…
+          Sincronizando…
         </template>
         <template v-else>
-          {{ lastSync ? `Synchronisé ${lastSync}` : "Synchronisé" }}
+          {{ lastSync ? `Sincronizado ${lastSync}` : "Sincronizado" }}
         </template>
       </p>
-      <UTooltip :text="manualSync === 'done' ? 'Synchronisé' : 'Synchroniser maintenant'">
+      <UTooltip :text="manualSync === 'done' ? 'Sincronizado' : 'Sincronizar agora'">
         <UButton
           :icon="manualSync === 'done' ? 'i-lucide-check' : manualSync === 'failed' ? 'i-lucide-circle-alert' : 'i-lucide-refresh-cw'"
-          aria-label="Synchroniser maintenant"
+          aria-label="Sincronizar agora"
           :color="manualSync === 'done' ? 'success' : manualSync === 'failed' ? 'warning' : 'neutral'"
           variant="ghost"
           :loading="manualSync === 'running'"
@@ -248,7 +248,7 @@
         />
       </UTooltip>
       <UButton
-        label="Ma clé"
+        label="Minha chave"
         icon="i-lucide-key-round"
         color="secondary"
         variant="subtle"
