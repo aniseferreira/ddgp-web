@@ -535,11 +535,10 @@
                 A plataforma web livre
               </h3>
               <p class="mt-2 text-muted">
-                Baseada no software livre bailly.app, disponível graças à equipe 
-                [https://github.com/defense-humanites/bailly.app](https://github.com/defense-humanites/bailly.app) 
-                esta interface torna o léxico acessível em qualquer dispositivo, com busca instantânea, 
-                análise de formas flexionadas, favoritos sincronizados e ajustes tipográficos de leitura. 
-                Nossos agradecimentos à equipe https://github.com/defense-humanites/bailly.app
+                Baseada no software livre bailly.app, disponível graças à equipe
+                https://github.com/defense-humanites/bailly.app, esta interface
+                torna o léxico acessível em qualquer dispositivo, com busca instantânea,
+                análise de formas flexionadas, favoritos sincronizados e ajustes tipográficos de leitura.
               </p>
               <div class="mt-4 flex flex-wrap gap-2 *:max-w-full max-md:justify-center">
                 <UButton
