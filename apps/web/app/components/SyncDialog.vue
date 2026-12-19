@@ -33,51 +33,51 @@
    */
   const texts = computed(() => props.scope === "bookmarks"
     ? {
-      data: "vos signets",
-      Data: "Vos signets",
-      upToDate: "Signets à jour",
-      synced: "Signets synchronisés.",
-      intro: "Retrouvez vos signets sur tous vos appareils (ordinateur, téléphone…), sans créer de compte.",
-      joined: "Vos signets de cet appareil et ceux de vos autres appareils seront réunis.",
-      add: "Synchroniser aussi vos signets",
-      addDescription: "Avec la clé de vos préférences\u00a0: vos signets de cet appareil et ceux de vos autres appareils seront réunis.",
-      disabled: "Synchronisation des signets désactivée sur cet appareil",
-      stopDevice: "Vos signets restent sur cet appareil, et en ligne pour vos autres appareils. Pour réactiver la synchronisation, il faudra la clé\u00a0: les signets en ligne seront alors rétablis sur cet appareil, même ceux que vous y auriez supprimés entre-temps.",
-      stopDeviceKept: "Vos signets restent sur cet appareil, et en ligne pour vos autres appareils. Pour les synchroniser de nouveau\u00a0: «\u00a0Synchroniser aussi vos signets\u00a0»\u202f; les signets en ligne seront alors rétablis sur cet appareil, même ceux que vous y auriez supprimés entre-temps.",
-      otherStays: "Vos préférences restent synchronisées.",
-      status: "Pour retrouver vos signets sur un autre appareil (téléphone, tablette…), ajoutez-le avec votre clé. Pensez aussi à la sauvegarder hors du navigateur.",
-      emptied: "Faute d'activité, le serveur avait effacé vos signets en ligne\u00a0: ceux de cet appareil les remplacent. Vos autres appareils y ajouteront les leurs à leur prochaine synchronisation.",
+      data: "seus marcadores",
+      Data: "Seus marcadores",
+      upToDate: "Marcadores atualizados",
+      synced: "Marcadores sincronizados.",
+      intro: "Acesse seus marcadores em todos os seus dispositivos (computador, celular…), sem criar conta.",
+      joined: "Os marcadores deste dispositivo e os dos seus outros dispositivos serão reunidos.",
+      add: "Sincronizar também seus marcadores",
+      addDescription: "Com a chave das suas preferências: os marcadores deste dispositivo e os dos seus outros dispositivos serão reunidos.",
+      disabled: "Sincronização de marcadores desativada neste dispositivo",
+      stopDevice: "Seus marcadores permanecem neste dispositivo e on-line para seus outros dispositivos. Para reativar a sincronização, será necessária a chave: os marcadores on-line serão restaurados neste dispositivo, mesmo os que tiverem sido excluídos nesse meio-tempo.",
+      stopDeviceKept: "Seus marcadores permanecem neste dispositivo e on-line para seus outros dispositivos. Para sincronizá-los novamente: «Sincronizar também seus marcadores»; os marcadores on-line serão restaurados neste dispositivo, mesmo os que tiverem sido excluídos nesse meio-tempo.",
+      otherStays: "Suas preferências continuam sincronizadas.",
+      status: "Para acessar seus marcadores em outro dispositivo (celular, tablet…), adicione-o com sua chave. Lembre-se também de salvá-la fora do navegador.",
+      emptied: "Por falta de atividade, o servidor havia apagado seus marcadores on-line: os deste dispositivo os substituem. Seus outros dispositivos adicionarão os deles na próxima sincronização.",
     }
     : {
-      data: "vos préférences",
-      Data: "Vos préférences",
-      upToDate: "Préférences à jour",
-      synced: "Préférences synchronisées.",
-      intro: "Retrouvez vos préférences sur tous vos appareils (ordinateur, téléphone…), sans créer de compte.",
-      joined: "Cet appareil synchronisera les mêmes préférences que vos autres appareils, chacune avec son réglage le plus récent.",
-      add: "Synchroniser aussi vos préférences",
-      addDescription: "Avec la clé de vos signets\u00a0: les mêmes préférences que vos autres appareils, s'ils en synchronisent, chacune avec son réglage le plus récent.",
-      disabled: "Synchronisation des préférences désactivée sur cet appareil",
-      stopDevice: "Vos préférences restent réglées sur cet appareil, et en ligne pour vos autres appareils.",
-      stopDeviceKept: "Vos préférences restent réglées sur cet appareil, et en ligne pour vos autres appareils.",
-      otherStays: "Vos signets restent synchronisés.",
-      status: "Pour retrouver vos préférences sur un autre appareil (téléphone, tablette…), ajoutez-le avec votre clé. Pensez aussi à la sauvegarder hors du navigateur.",
-      emptied: "Faute d'activité, le serveur avait effacé vos préférences en ligne\u00a0: celles de cet appareil les remplacent.",
+      data: "suas preferências",
+      Data: "Suas preferências",
+      upToDate: "Preferências atualizadas",
+      synced: "Preferências sincronizadas.",
+      intro: "Acesse suas preferências em todos os seus dispositivos (computador, celular…), sem criar conta.",
+      joined: "Este dispositivo sincronizará as mesmas preferências dos seus outros dispositivos, cada uma com seu ajuste mais recente.",
+      add: "Sincronizar também suas preferências",
+      addDescription: "Com a chave dos seus marcadores: as mesmas preferências dos seus outros dispositivos, se sincronizarem, cada uma com seu ajuste mais recente.",
+      disabled: "Sincronização de preferências desativada neste dispositivo",
+      stopDevice: "Suas preferências permanecem configuradas neste dispositivo e on-line para seus outros dispositivos.",
+      stopDeviceKept: "Suas preferências permanecem configuradas neste dispositivo e on-line para seus outros dispositivos.",
+      otherStays: "Seus marcadores continuam sincronizados.",
+      status: "Para acessar suas preferências em outro dispositivo (celular, tablet…), adicione-o com sua chave. Lembre-se também de salvá-la fora do navegador.",
+      emptied: "Por falta de atividade, o servidor havia apagado suas preferências on-line: as deste dispositivo as substituem.",
     });
 
   /**
    * The preferences that can be synchronized, as offered.
    */
   const preferenceLabels: Record<SyncablePreference, { label: string; description?: string }> = {
-    theme: { label: "Thème" },
-    transliterateGreek: { label: "Grec translittéré" },
-    readingFont: { label: "Police" },
-    readingSize: { label: "Taille du texte" },
-    readingWeight: { label: "Graisse du texte" },
+    theme: { label: "Tema" },
+    transliterateGreek: { label: "Grego transliterado" },
+    readingFont: { label: "Fonte" },
+    readingSize: { label: "Tamanho do texto" },
+    readingWeight: { label: "Espessura do texto" },
     inflectedForms: { label: "Formas flexionadas" },
     inputMode: { label: "Entrada", description: "Beta code ou transliteração: conforme o teclado de cada dispositivo." },
-    bookmarksDisplay: { label: "Affichage des signets", description: "Extraits ou vedettes\u00a0: selon l'écran de chaque appareil." },
-    tagSort: { label: "Tri des étiquettes" },
+    bookmarksDisplay: { label: "Exibição dos favoritos", description: "Trechos ou lemas: conforme a tela de cada dispositivo." },
+    tagSort: { label: "Ordenação das etiquetas" },
   };
 
   type View = "intro" | "join" | "key" | "status" | "stop" | "delete" | "preferences";
@@ -138,7 +138,7 @@
     return {
       value,
       ...preferenceLabels[value],
-      ...(last ? { description: "Au moins une préférence reste cochée\u00a0: pour n'en synchroniser aucune, arrêtez la synchronisation." } : {}),
+      ...(last ? { description: "Pelo menos uma preferência permanece marcada: para não sincronizar nenhuma, interrompa a sincronização." } : {}),
       disabled: last,
     };
   }));
@@ -148,17 +148,17 @@
    * translittéré et le tri des étiquettes »).
    */
   const preferencePhrases: Record<SyncablePreference, string> = {
-    theme: "le thème",
-    transliterateGreek: "le grec translittéré",
-    readingFont: "la police",
-    readingSize: "la taille du texte",
-    readingWeight: "la graisse du texte",
-    inflectedForms: "les formes fléchies",
-    inputMode: "la saisie",
-    bookmarksDisplay: "l'affichage des signets",
-    tagSort: "le tri des étiquettes",
+    theme: "o tema",
+    transliterateGreek: "o grego transliterado",
+    readingFont: "a fonte",
+    readingSize: "o tamanho do texto",
+    readingWeight: "a espessura do texto",
+    inflectedForms: "as formas flexionadas",
+    inputMode: "a entrada",
+    bookmarksDisplay: "a exibição dos favoritos",
+    tagSort: "a ordenação das etiquetas",
   };
-  const chosenSummary = computed((): string => new Intl.ListFormat("fr", { type: "conjunction" })
+  const chosenSummary = computed((): string => new Intl.ListFormat("pt-BR", { type: "conjunction" })
     .format(SYNCABLE_PREFERENCES.filter(key => chosenPreferences.value.includes(key)).map(key => preferencePhrases[key])));
 
   /**
@@ -225,7 +225,7 @@
    */
   const clockGap = computed(() => {
     const hours = Math.round(Math.abs(clockSkew.value) / 3_600_000);
-    return hours >= 48 ? `${Math.round(hours / 24)} jours` : `${hours} heures`;
+    return hours >= 48 ? `${Math.round(hours / 24)} dias` : `${hours} horas`;
   });
   const toast = useToast();
 
@@ -256,8 +256,8 @@
   // Keeping the key comes first (the first step, after enabling); the labels
   // are short enough for one line on mobile.
   const keyTabs = [
-    { label: "Sauvegarder", value: "save" },
-    { label: "Ajouter un appareil", value: "device" },
+    { label: "Salvar", value: "save" },
+    { label: "Adicionar um dispositivo", value: "device" },
   ];
 
   /**
@@ -299,13 +299,13 @@
   };
 
   const titles = computed((): Record<View, string> => ({
-    intro: props.scope === "bookmarks" ? "Synchroniser vos signets" : "Synchroniser vos préférences",
-    join: "Rejoindre la synchronisation",
-    key: "Votre clé de synchronisation",
-    status: props.scope === "bookmarks" ? "Synchronisation des signets" : "Synchronisation des préférences",
-    stop: "Arrêter la synchronisation\u202f?",
-    delete: "Révoquer cette clé\u202f?",
-    preferences: "Préférences synchronisées",
+    intro: props.scope === "bookmarks" ? "Sincronizar seus marcadores" : "Sincronizar suas preferências",
+    join: "Entrar na sincronização",
+    key: "Sua chave de sincronização",
+    status: props.scope === "bookmarks" ? "Sincronização de marcadores" : "Sincronização de preferências",
+    stop: "Interromper a sincronização?",
+    delete: "Revogar esta chave?",
+    preferences: "Preferências sincronizadas",
   }));
 
   /**
@@ -326,7 +326,7 @@
    * A busy server (Cloudflare's rate limiting): its message, which promises
    * a retry, asks to try again here.
    */
-  const BUSY_RETRY = "Le serveur de synchronisation est très sollicité\u00a0: réessayez dans quelques secondes.";
+  const BUSY_RETRY = "O servidor de sincronização está muito ocupado: tente novamente em alguns segundos.";
   const explain = (message: string): string => (message === SYNC_BUSY_MESSAGE ? BUSY_RETRY : message);
 
   /**
@@ -352,7 +352,7 @@
       await action();
     } catch (e: unknown) {
       console.error(e);
-      actionError.value = `Une erreur inattendue est survenue. ${texts.value.Data} restent sur cet appareil.`;
+      actionError.value = `Ocorreu um erro inesperado. ${texts.value.Data} permanecem neste dispositivo.`;
     } finally {
       busy.value = false;
     }
@@ -394,7 +394,7 @@
       if (scopeEnabled.value) view.value = "status";
       return;
     }
-    toast.add({ title: "Synchronisation activée", icon: "i-lucide-circle-check", color: "success" });
+    toast.add({ title: "Sincronização ativada", icon: "i-lucide-circle-check", color: "success" });
     afterEnabling();
   });
 
@@ -506,21 +506,21 @@
 
   const downloadRecoveryKit = (): void => {
     const text = [
-      "Bailly.app — clé de synchronisation",
+      "DDGP — chave de sincronização",
       "",
       numberedWords(),
       "",
-      "Pour retrouver vos signets ou vos préférences sur un autre appareil\u00a0:",
-      "ouvrez Bailly.app, page «\u00a0Signets\u00a0» ou «\u00a0Préférences\u00a0», bouton",
-      "«\u00a0Synchronisation\u00a0» > «\u00a0J'ai déjà une clé\u00a0», puis saisissez ces douze",
-      "mots dans l'ordre.",
-      ...(link.value ? ["", "Ou ouvrez ce lien sur l'autre appareil\u00a0:", link.value] : []),
+      "Para acessar seus marcadores ou suas preferências em outro dispositivo:",
+      "abra o DDGP, página «Favoritos» ou «Preferências», botão",
+      "«Sincronização» > «Já tenho uma chave» e insira estas doze",
+      "palavras na ordem.",
+      ...(link.value ? ["", "Ou abra este link no outro dispositivo:", link.value] : []),
       "",
-      "Gardez ce document en lieu sûr\u00a0: qui possède ces mots peut lire et",
-      "modifier vos signets et vos préférences.",
+      "Guarde este documento em local seguro: quem possuir estas palavras pode ler e",
+      "alterar seus marcadores e suas preferências.",
       "",
-      "La copie en ligne est effacée après 18 mois sans aucune synchronisation",
-      "(vos appareils gardent la leur).",
+      "A cópia on-line é apagada após 18 meses sem nenhuma sincronização",
+      "(seus dispositivos mantêm a cópia local).",
       "",
     ].join("\n");
 
@@ -528,7 +528,7 @@
     const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = "bailly-cle-de-synchronisation.txt";
+    anchor.download = "ddgp-chave-de-sincronizacao.txt";
     anchor.click();
     setTimeout(() => {
       URL.revokeObjectURL(url);
@@ -551,10 +551,10 @@
       copiedTimer = setTimeout(() => {
         copied.value = false;
       }, 2_000);
-      toast.add({ title: "Clé copiée", icon: "i-lucide-circle-check", color: "success" });
+      toast.add({ title: "Chave copiada", icon: "i-lucide-circle-check", color: "success" });
       return true;
     } catch {
-      toast.add({ title: "La clé n'a pas pu être copiée", icon: "i-lucide-circle-alert", color: "error" });
+      toast.add({ title: "Não foi possível copiar a chave", icon: "i-lucide-circle-alert", color: "error" });
       return false;
     }
   };
@@ -562,7 +562,7 @@
   const canShare = import.meta.client && typeof navigator.share === "function";
   const shareWords = async (): Promise<void> => {
     try {
-      await navigator.share({ title: "Clé de synchronisation de Bailly.app", text: numberedWords() });
+      await navigator.share({ title: "Chave de sincronização do DDGP", text: numberedWords() });
       keyShown.value = true;
     } catch {
       // Cancelled.
@@ -585,8 +585,8 @@
   const onlineData = computed((): string => {
     const bookmarks = remoteSections.value.includes("bookmarks") || syncedBookmarks.value;
     const preferences = remoteSections.value.includes("preferences") || syncedPreferences.value.length > 0;
-    if (bookmarks && preferences) return "vos signets et vos préférences";
-    return preferences ? "vos préférences" : "vos signets";
+    if (bookmarks && preferences) return "seus marcadores e suas preferências";
+    return preferences ? "suas preferências" : "seus marcadores";
   });
 
   /**
@@ -606,7 +606,7 @@
    */
   const keyKept = (): void => {
     if (!scopeError.value && !clockWrong.value) {
-      toast.add({ title: "Synchronisation activée sur cet appareil", icon: "i-lucide-circle-check", color: "success" });
+      toast.add({ title: "Sincronização ativada neste dispositivo", icon: "i-lucide-circle-check", color: "success" });
     }
     afterEnabling();
   };
@@ -615,7 +615,7 @@
     const other = otherEnabled.value;
     await syncStore.disable(props.scope);
     toast.add({
-      title: other ? texts.value.disabled : "Synchronisation désactivée sur cet appareil",
+      title: other ? texts.value.disabled : "Sincronização desativada neste dispositivo",
       icon: "i-lucide-circle-check",
       color: "success",
     });
@@ -715,7 +715,7 @@
         toast.add({ title: toastTitle(explain(result.message)), icon: isBusy ? "i-lucide-cloud-off" : "i-lucide-circle-alert", color: isBusy ? "warning" : "error" });
         return;
       }
-      toast.add({ title: "Données supprimées du serveur", icon: "i-lucide-circle-check", color: "success" });
+      toast.add({ title: "Dados excluídos do servidor", icon: "i-lucide-circle-check", color: "success" });
       view.value = "intro";
     } finally {
       busy.value = false;
@@ -747,7 +747,7 @@
           color="warning"
           variant="subtle"
           icon="i-lucide-shield-alert"
-          title="La synchronisation demande une connexion sécurisée (https)."
+          title="A sincronização exige uma conexão segura (https)."
         />
 
         <!-- Not enabled -->
@@ -758,7 +758,7 @@
             variant="subtle"
             :icon="actionError ? (actionWarning ? 'i-lucide-cloud-off' : 'i-lucide-circle-alert') : 'i-lucide-info'"
             :title="actionError ?? scopedError ?? undefined"
-            :description="actionError && actionRetry ? 'Réessayez dans quelques instants.' : undefined"
+            :description="actionError && actionRetry ? 'Tente novamente em alguns instantes.' : undefined"
           />
           <p>
             {{ texts.intro }}
@@ -771,14 +771,14 @@
           -->
           <p v-if="scope === 'preferences'">
             <template v-if="enabled">
-              Les mêmes que vos autres appareils, s'ils en synchronisent&#8239;; sinon&nbsp;: {{ chosenSummary }}.
+              As mesmas dos seus outros dispositivos, se sincronizarem; caso contrário: {{ chosenSummary }}.
             </template>
             <template v-else>
-              Avec une nouvelle clé, seront synchronisées&nbsp;: {{ chosenSummary }}&#8239;; avec une clé déjà utilisée,
-              celles de vos autres appareils.
+              Com uma nova chave, serão sincronizadas: {{ chosenSummary }}; com uma chave já utilizada,
+              as dos seus outros dispositivos.
             </template>
-            Vous pourrez modifier ce choix ensuite, pour tous vos appareils. Les indications que vous masquez le
-            seront aussi sur vos autres appareils.
+            Você poderá alterar essa escolha depois, para todos os seus dispositivos. Os avisos que você ocultar também
+            ficarão ocultos nos seus outros dispositivos.
             <button
               type="button"
               class="link link-secondary font-medium text-highlighted"
@@ -786,7 +786,7 @@
               aria-controls="sync-preferences-choice"
               @click="customizing = !customizing"
             >
-              Personnaliser
+              Personalizar
             </button>
           </p>
           <UCheckboxGroup
@@ -796,7 +796,7 @@
             :model-value="chosenPreferences"
             :items="preferenceItems"
             :ui="preferencesUi"
-            legend="Préférences à synchroniser"
+            legend="Preferências a sincronizar"
             @update:model-value="(keys) => setPreferences(keys as SyncablePreference[])"
           />
 
@@ -845,13 +845,13 @@
                 />
               </span>
               <span>
-                <span class="block font-bold text-secondary">Activer la synchronisation</span>
+                <span class="block font-bold text-secondary">Ativar a sincronização</span>
                 <!--
                   The text's color drawn towards the blue (not the warm grey
                   of the neutral tile, dull on the blue).
                 -->
-                <span class="mt-1 block font-semibold text-[color-mix(in_oklab,var(--ui-text)_60%,var(--ui-secondary))]">Première fois&nbsp;: une clé est créée pour cet appareil et vos
-                  autres appareils.</span>
+                <span class="mt-1 block font-semibold text-[color-mix(in_oklab,var(--ui-text)_60%,var(--ui-secondary))]">Primeira vez: uma chave é criada para este dispositivo e seus
+                  outros dispositivos.</span>
               </span>
             </button>
             <button
@@ -867,9 +867,9 @@
                 />
               </span>
               <span>
-                <span class="block font-bold text-highlighted">J'ai déjà une clé</span>
-                <span class="mt-1 block font-semibold text-muted">Déjà activée sur un autre appareil&nbsp;: saisissez sa clé ou
-                  scannez son QR code.</span>
+                <span class="block font-bold text-highlighted">Já tenho uma chave</span>
+                <span class="mt-1 block font-semibold text-muted">Já ativada em outro dispositivo: insira sua chave ou
+                  escaneie seu QR code.</span>
               </span>
             </button>
           </div>
@@ -883,27 +883,27 @@
               What is kept online, and for how long: the privacy page's
               section, in a new tab (the window stays, the steps unbroken).
             -->
-            <span>La copie en ligne est effacée après 18 mois sans aucune synchronisation.
+            <span>A cópia on-line é apagada após 18 meses sem nenhuma sincronização.
               <NuxtLink
                 :to="`${encodeURI('/confidentialité')}#synchronisation`"
                 target="_blank"
                 rel="noopener"
                 class="link link-secondary font-medium text-highlighted"
-              >En savoir plus</NuxtLink></span>
+              >Saiba mais</NuxtLink></span>
           </p>
         </template>
 
         <!-- Join -->
         <template v-else-if="view === 'join'">
           <p v-if="sameKey && scopeEnabled">
-            Cet appareil est déjà synchronisé avec la clé de ce lien.
+            Este dispositivo já está sincronizado com a chave deste link.
           </p>
           <p v-else-if="sameKey">
-            Cet appareil synchronise déjà {{ scope === "bookmarks" ? "ses préférences" : "ses signets" }} avec la clé de ce
-            lien. {{ texts.addDescription }}
+            Este dispositivo já sincroniza {{ scope === "bookmarks" ? "suas preferências" : "seus marcadores" }} com a chave deste
+            link. {{ texts.addDescription }}
           </p>
           <p v-else-if="linkKey">
-            Activer la synchronisation sur cet appareil avec la clé de ce lien&#8239;? {{ texts.joined }}
+            Ativar a sincronização neste dispositivo com a chave deste link? {{ texts.joined }}
           </p>
           <p v-else>
             {{ texts.joined }}
@@ -913,8 +913,8 @@
             color="warning"
             variant="subtle"
             icon="i-lucide-triangle-alert"
-            title="Cet appareil est déjà synchronisé avec une autre clé."
-            description="Ses données seront désormais synchronisées avec la nouvelle clé."
+            title="Este dispositivo já está sincronizado com outra chave."
+            description="Seus dados passarão a ser sincronizados com a nova chave."
           />
           <form
             v-if="!linkKey"
@@ -923,9 +923,9 @@
             @submit.prevent="join"
           >
             <UFormField
-              label="Les douze mots de votre clé"
-              help="Dans l'ordre, séparés par des espaces. Accents et majuscules sont facultatifs&#8239;; les 4 premières lettres de chaque mot suffisent."
-              :error="joinError ?? (unknownWord ? `«\u00a0${unknownWord}\u00a0» n'est pas un mot de la liste.` : undefined)"
+              label="As doze palavras da sua chave"
+              help="Na ordem, separadas por espaços. Acentos e maiúsculas são opcionais; as 4 primeiras letras de cada palavra bastam."
+              :error="joinError ?? (unknownWord ? `«${unknownWord}» não faz parte da lista.` : undefined)"
             >
               <!--
                 Once the key is ready, the key drawn at the bottom right says
@@ -959,13 +959,13 @@
               </UTextarea>
             </UFormField>
             <p class="text-muted tabular-nums">
-              {{ typedWords.length }} mot{{ typedWords.length > 1 ? "s" : "" }} sur {{ SYNC_KEY_WORD_COUNT }}
+              {{ typedWords.length }} palavra{{ typedWords.length > 1 ? "s" : "" }} de {{ SYNC_KEY_WORD_COUNT }}
             </p>
             <!-- For screen readers, the key drawn in the field, once ready. -->
             <span
               role="status"
               class="sr-only"
-            >{{ keyReady ? "Clé complète\u00a0: appuyez sur Entrée pour rejoindre." : "" }}</span>
+            >{{ keyReady ? "Chave completa: pressione Enter para entrar." : "" }}</span>
           </form>
           <!-- The key's error (from a link: no field), or the server's. -->
           <UAlert
@@ -974,7 +974,7 @@
             variant="subtle"
             :icon="!(linkKey && joinError) && actionWarning ? 'i-lucide-cloud-off' : 'i-lucide-circle-alert'"
             :title="(linkKey && joinError) || actionError || undefined"
-            :description="!(linkKey && joinError) && actionRetry ? 'Réessayez dans quelques instants.' : undefined"
+            :description="!(linkKey && joinError) && actionRetry ? 'Tente novamente em alguns instantes.' : undefined"
           />
         </template>
 
@@ -1000,8 +1000,8 @@
           <!-- Add a device: the QR code and the words, on the screen -->
           <template v-if="keyTab === 'device'">
             <p>
-              Sur votre autre appareil, scannez ce QR code avec l'appareil photo, ou saisissez les douze mots
-              (« Synchroniser » > « J'ai déjà une clé »).
+              No seu outro dispositivo, escaneie este QR code com a câmera ou insira as doze palavras
+              («Sincronização» > «Já tenho uma chave»).
             </p>
             <!-- Hidden until asked: whoever sees the words can read and change the bookmarks. -->
             <div
@@ -1013,12 +1013,12 @@
                 class="size-8 text-muted"
               />
               <p class="font-medium">
-                Qui voit ces mots peut lire et modifier vos signets et vos préférences.
-                Ne les affichez pas si quelqu'un peut voir votre&nbsp;écran.
+                Quem vir estas palavras pode ler e alterar seus marcadores e suas preferências.
+                Não as exiba se alguém puder ver sua&nbsp;tela.
               </p>
               <UButton
                 color="secondary"
-                label="Afficher la clé"
+                label="Exibir a chave"
                 icon="i-lucide-eye"
                 @click="keyRevealed = true"
               />
@@ -1028,19 +1028,19 @@
               <div
                 class="mx-auto size-40 overflow-hidden rounded-md"
                 role="img"
-                aria-label="QR code de la clé"
+                aria-label="QR code da chave"
                 v-html="qrCode"
               />
               <!-- eslint-enable vue/no-v-html -->
               <!-- A click on the words copies them (the button, for the keyboard). -->
               <CopyBox
-                label="Copier les mots"
-                copied-label="Mots copiés"
+                label="Copiar as palavras"
+                copied-label="Palavras copiadas"
                 :copy="copyWords"
               >
                 <ol
                   class="grid grid-cols-2 gap-x-4 gap-y-1.5 font-medium sm:grid-cols-3"
-                  aria-label="Les douze mots de la clé"
+                  aria-label="As doze palavras da chave"
                 >
                   <li
                     v-for="(word, i) in words"
@@ -1058,14 +1058,14 @@
           <!-- Keep the key: without showing it on the screen -->
           <template v-else>
             <p>
-              Votre clé est une suite de <strong>douze mots</strong>, à garder dans l'ordre. Conservez-la
-              <strong>hors du navigateur</strong>&nbsp;: elle permet de retrouver {{ texts.data }} si ce navigateur
-              les efface, et d'activer la synchronisation sur vos autres appareils.
+              Sua chave é uma sequência de <strong>doze palavras</strong>, que deve ser guardada na ordem. Conserve-a
+              <strong>fora do navegador</strong>: ela permite recuperar {{ texts.data }} caso este navegador
+              os apague, e ativar a sincronização nos seus outros dispositivos.
             </p>
             <div class="flex flex-col gap-2">
               <UButton
                 color="secondary"
-                label="Télécharger le kit de récupération"
+                label="Baixar kit de recuperação"
                 icon="i-lucide-file-down"
                 variant="outline"
                 block
@@ -1073,7 +1073,7 @@
               />
               <UButton
                 color="secondary"
-                :label="copied ? 'Clé copiée' : 'Copier la clé'"
+                :label="copied ? 'Chave copiada' : 'Copiar a chave'"
                 :icon="copied ? 'i-lucide-check' : 'i-lucide-copy'"
                 variant="outline"
                 block
@@ -1082,7 +1082,7 @@
               <UButton
                 v-if="canShare"
                 color="secondary"
-                label="Partager"
+                label="Compartilhar"
                 icon="i-lucide-share"
                 variant="outline"
                 block
@@ -1097,8 +1097,8 @@
               class="mt-0.5 size-4 shrink-0"
             />
             <span>
-              Quelqu'un a pu voir votre clé&#8239;? Arrêtez la synchronisation sur tous vos appareils, puis
-              réactivez-la&nbsp;: une nouvelle clé sera créée.
+              Alguém pode ter visto sua chave? Interrompa a sincronização em todos os seus dispositivos e depois
+              reative-a: uma nova chave será criada.
             </span>
           </p>
         </template>
@@ -1114,7 +1114,7 @@
             />
             <div class="min-w-0 grow">
               <p class="font-semibold">
-                {{ syncingShown ? "Synchronisation en cours…" : scopeError ? "Synchronisation en attente" : texts.upToDate }}
+                {{ syncingShown ? "Sincronizando…" : scopeError ? "Sincronização pendente" : texts.upToDate }}
               </p>
               <!--
                 Waiting for the server (unreachable, busy…): why, in the
@@ -1123,13 +1123,13 @@
               -->
               <p class="text-muted">
                 <template v-if="pendingError && !syncingShown">
-                  {{ pendingError }} Vos modifications seront envoyées dès que possible.
+                  {{ pendingError }} Suas alterações serão enviadas assim que possível.
                 </template>
                 <template v-else>
-                  Synchronisation activée sur cet appareil.
+                  Sincronização ativada neste dispositivo.
                 </template>
                 <template v-if="lastSync">
-                  Dernière synchronisation&nbsp;: {{ lastSync }}.
+                  Última sincronização: {{ lastSync }}.
                 </template>
               </p>
             </div>
@@ -1148,7 +1148,7 @@
             <span
               class="sr-only"
               role="status"
-            >{{ manualSync === "done" ? texts.synced : manualSync === "failed" ? "La synchronisation n'a pas abouti." : "" }}</span>
+            >{{ manualSync === "done" ? texts.synced : manualSync === "failed" ? "Não foi possível concluir a sincronização." : "" }}</span>
           </div>
           <UAlert
             v-if="scopeError && error && errorNeedsAction"
@@ -1162,8 +1162,8 @@
             color="warning"
             variant="subtle"
             icon="i-lucide-clock-alert"
-            :title="`L'horloge de cet appareil semble ${clockSkew > 0 ? 'en retard' : 'en avance'} de ${clockGap}.`"
-            description="Réglez sa date et son heure&nbsp;: sinon, ses changements ou ceux de vos autres appareils pourraient être ignorés."
+            :title="`O relógio deste dispositivo parece estar ${clockSkew > 0 ? 'atrasado' : 'adiantado'} em ${clockGap}.`"
+            description="Ajuste a data e a hora: caso contrário, suas alterações ou as dos seus outros dispositivos poderão ser ignoradas."
           />
           <UAlert
             v-if="actionError"
@@ -1180,7 +1180,7 @@
             :model-value="chosenPreferences"
             :items="preferenceItems"
             :ui="preferencesUi"
-            legend="Préférences synchronisées"
+            legend="Preferências sincronizadas"
             :disabled="busy"
             @update:model-value="(keys) => setPreferences(keys as SyncablePreference[])"
           />
@@ -1205,14 +1205,14 @@
             :model-value="chosenPreferences"
             :items="preferenceItems"
             :ui="{ ...preferencesUi, legend: 'sr-only' }"
-            legend="Préférences synchronisées"
+            legend="Preferências sincronizadas"
             :disabled="busy"
             @update:model-value="(keys) => setPreferences(keys as SyncablePreference[])"
           />
           <p class="text-muted">
-            Ce choix vaut pour tous vos appareils synchronisés, comme les indications que vous masquez&#8239;; il
-            s'applique à la fermeture de cette fenêtre. Les préférences synchronisées sont marquées d'un nuage
-            sur cette page.
+            Esta escolha vale para todos os seus dispositivos sincronizados, assim como os avisos que você ocultar; ela
+            é aplicada ao fechar esta janela. As preferências sincronizadas são marcadas com uma nuvem
+            nesta página.
           </p>
         </template>
 
@@ -1226,18 +1226,18 @@
             color="warning"
             variant="subtle"
             icon="i-lucide-cloud-off"
-            title="La dernière synchronisation n'a pas abouti."
-            description="Les changements faits sur cet appareil depuis ne seront pas envoyés à vos autres appareils."
+            title="Não foi possível concluir a última sincronização."
+            description="As alterações feitas neste dispositivo desde então não serão enviadas aos seus outros dispositivos."
           />
         </template>
 
         <!-- The key revoked: the online copy deleted, every device stopped -->
         <template v-else-if="view === 'delete'">
           <ul class="list-disc space-y-1.5 ps-5">
-            <li>La copie en ligne de {{ onlineData }} sera effacée, sans retour possible.</li>
-            <li>La synchronisation s'arrêtera sur tous vos appareils, et cette clé ne pourra plus servir.</li>
-            <li>Chaque appareil garde ses données.</li>
-            <li>Pour synchroniser de nouveau, activez la synchronisation avec une nouvelle clé.</li>
+            <li>A cópia on-line de {{ onlineData }} será apagada, sem possibilidade de recuperação.</li>
+            <li>A sincronização será interrompida em todos os seus dispositivos e esta chave não poderá mais ser usada.</li>
+            <li>Cada dispositivo mantém seus dados locais.</li>
+            <li>Para sincronizar novamente, ative a sincronização com uma nova chave.</li>
           </ul>
         </template>
       </div>
@@ -1256,7 +1256,7 @@
       -->
       <template v-if="view === 'join'">
         <UButton
-          :label="linkKey ? 'Annuler' : 'Retour'"
+          :label="linkKey ? 'Cancelar' : 'Voltar'"
           color="neutral"
           variant="outline"
           class="me-auto"
@@ -1265,7 +1265,7 @@
         <UButton
           v-if="sameKey && scopeEnabled"
           color="secondary"
-          label="Voir la synchronisation"
+          label="Ver sincronização"
           @click="view = 'status'"
         />
         <UButton
@@ -1278,14 +1278,14 @@
         <UButton
           v-else-if="linkKey && enabled"
           color="warning"
-          label="Remplacer la clé"
+          label="Substituir a chave"
           :loading="busy"
           @click="join"
         />
         <UButton
           v-else-if="linkKey"
           color="secondary"
-          label="Activer"
+          label="Ativar"
           :loading="busy"
           @click="join"
         />
@@ -1294,7 +1294,7 @@
           :color="enabled ? 'warning' : 'secondary'"
           type="submit"
           form="sync-join"
-          :label="enabled ? 'Remplacer la clé' : 'Rejoindre'"
+          :label="enabled ? 'Substituir a chave' : 'Entrar'"
           :loading="busy"
           :disabled="!keyReady"
         />
@@ -1308,7 +1308,7 @@
         -->
         <UButton
           v-if="keyFromStatus"
-          label="Révoquer cette clé…"
+          label="Revogar esta chave…"
           color="neutral"
           variant="ghost"
           class="me-auto"
@@ -1319,7 +1319,7 @@
           :text="`La clé créée à l'instant sera révoquée. ${texts.Data} restent sur cet appareil.`"
         >
           <UButton
-            label="J'avais déjà une clé"
+            label="Eu já tinha uma chave"
             color="neutral"
             variant="ghost"
             class="me-auto"
@@ -1328,7 +1328,7 @@
           />
         </UTooltip>
         <UButton
-          :label="keyFromStatus ? (openedOn === 'key' ? 'Fermer' : 'Retour') : 'J\'ai conservé ma clé'"
+          :label="keyFromStatus ? (openedOn === 'key' ? 'Fechar' : 'Voltar') : 'Já guardei minha chave'"
           :color="keyFromStatus ? 'neutral' : 'secondary'"
           :variant="keyFromStatus ? 'outline' : 'solid'"
           :disabled="busy"
@@ -1338,7 +1338,7 @@
 
       <template v-else-if="view === 'status'">
         <UButton
-          label="Arrêter la synchronisation…"
+          label="Interromper sincronização…"
           color="neutral"
           variant="ghost"
           class="me-auto"
@@ -1355,14 +1355,14 @@
       <template v-else-if="view === 'preferences'">
         <UButton
           color="secondary"
-          label="Fermer"
+          label="Fechar"
           @click="open = false"
         />
       </template>
 
       <template v-else-if="view === 'stop'">
         <UButton
-          label="Annuler"
+          label="Cancelar"
           color="neutral"
           variant="outline"
           class="me-auto"
@@ -1370,7 +1370,7 @@
         />
         <UButton
           color="secondary"
-          label="Désactiver sur cet appareil"
+          label="Desativar neste dispositivo"
           :loading="busy"
           @click="disable"
         />
@@ -1383,14 +1383,14 @@
       -->
       <template v-else-if="view === 'delete'">
         <UButton
-          label="Retour"
+          label="Voltar"
           color="neutral"
           variant="outline"
           class="me-auto"
           @click="view = 'key'"
         />
         <UButton
-          label="Supprimer définitivement"
+          label="Excluir permanentemente"
           color="error"
           :loading="busy"
           @click="deleteRemote"
