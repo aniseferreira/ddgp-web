@@ -135,7 +135,7 @@
    * style and the entry, as the reports of the text's errors (`à-propos.vue`).
    */
   const reportUrl = computed(() =>
-    `mailto:ddgp.fclar@unesp.br?subject=${encodeURIComponent(`Citação ${CITATION_STYLE_LABELS[style.value]}\u00a0: ${citedLemma(props.entry)}`)}`);
+    `mailto:anise.ferreira@unesp.br?subject=${encodeURIComponent(`Citação ${CITATION_STYLE_LABELS[style.value]}\u00a0: ${citedLemma(props.entry)}`)}`);
 
   /**
    * The entry, or the dictionary, as a BibLaTeX record (cf. `biblatexEntry`,
