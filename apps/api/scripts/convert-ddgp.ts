@@ -217,7 +217,7 @@ for (let i = 0; i < entries.length; i++) {
   const total = uriTotals.get(baseUri) ?? 1;
   const count = (uriSeen.get(baseUri) ?? 0) + 1;
   uriSeen.set(baseUri, count);
-  const uri = total > 1 ? `${baseUri}#${count}` : baseUri;
+  const uri = total > 1 ? `${baseUri}_(${count})` : baseUri;
 
   const searchable = toBaillySearchKey(headword, {
     caseSensitive: true,
